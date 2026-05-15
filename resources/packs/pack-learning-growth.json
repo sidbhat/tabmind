@@ -1,0 +1,39 @@
+{
+  "id": "pack-learning-growth",
+  "name": "Learning & Growth",
+  "description": "The highest-signal resources from the best minds in tech, science, and business — not courses, sources.",
+  "icon": "📚",
+  "color": "#10B981",
+  "version": "2.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "lg-1",  "name": "Andrej Karpathy — Neural Nets: Zero to Hero", "url": "https://karpathy.ai/zero-to-hero.html", "icon": "🧠", "iconType": "emoji", "notes": "The best practical deep learning series online. Builds everything from scratch.", "tags": ["Learning", "AI", "Video"] },
+    { "id": "lg-2",  "name": "fast.ai — Practical Deep Learning",          "url": "https://course.fast.ai",                "icon": "🤖", "iconType": "emoji", "notes": "Jeremy Howard's top-down ML course. Skip the theory, ship models first.", "tags": ["Learning", "AI"] },
+    { "id": "lg-3",  "name": "3Blue1Brown",                                "url": "https://www.youtube.com/@3blue1brown",   "icon": "🔵", "iconType": "emoji", "notes": "Best math visualizations on the internet. Neural networks, linear algebra, calculus.", "tags": ["Learning", "Math", "Video"] },
+    { "id": "lg-4",  "name": "Paul Graham Essays",                         "url": "https://paulgraham.com/articles.html",  "icon": "✍️", "iconType": "emoji", "notes": "30 years of thinking on startups, work, and life. More dense than any MBA.", "tags": ["Learning", "Startups", "Writing"] },
+    { "id": "lg-5",  "name": "Harvard CS50",                               "url": "https://cs50.harvard.edu/x",            "icon": "🎓", "iconType": "emoji", "notes": "Harvard's intro CS course. Free. World-class production quality.", "tags": ["Learning", "Dev", "Course"] },
+    { "id": "lg-6",  "name": "MIT OpenCourseWare",                        "url": "https://ocw.mit.edu",                   "icon": "🏛️", "iconType": "emoji", "notes": "Full MIT courses free: algorithms, AI, systems, math. Real curriculum.", "tags": ["Learning", "Course"] },
+    { "id": "lg-7",  "name": "The Pragmatic Engineer",                    "url": "https://newsletter.pragmaticengineer.com", "icon": "📧", "iconType": "emoji", "notes": "Gergely Orosz. Best signal on engineering culture, salaries, and systems.", "tags": ["Learning", "Newsletter"] },
+    { "id": "lg-8",  "name": "Stratechery by Ben Thompson",               "url": "https://stratechery.com",              "icon": "🧩", "iconType": "emoji", "notes": "Best tech strategy analysis. Paid but the free posts alone are worth it.", "tags": ["Learning", "Strategy"] },
+    { "id": "lg-9",  "name": "Swyx — Learn in Public",                    "url": "https://www.swyx.io/learn-in-public",   "icon": "🌱", "iconType": "emoji", "notes": "The most actionable philosophy for accelerating your career as an engineer.", "tags": ["Learning", "Career"] },
+    { "id": "lg-10", "name": "arXiv — AI/ML Latest",                      "url": "https://arxiv.org/list/cs.AI/recent",   "icon": "📄", "iconType": "emoji", "notes": "Primary source for research. Read abstracts daily to stay current.", "tags": ["Learning", "Research"] },
+    { "id": "lg-11", "name": "Lex Fridman Podcast",                       "url": "https://lexfridman.com/podcast",        "icon": "🎙️", "iconType": "emoji", "notes": "Long-form with Hinton, LeCun, Musk, Karpathy. Goes deep where others skim.", "tags": ["Learning", "Podcast", "AI"] },
+    { "id": "lg-12", "name": "Y Combinator Startup Library",              "url": "https://www.ycombinator.com/library",   "icon": "🏢", "iconType": "emoji", "notes": "Curated by YC partners. Covers fundraising, growth, hiring, and product.", "tags": ["Learning", "Startup"] },
+    { "id": "lg-13", "name": "ByteByteGo — System Design",               "url": "https://bytebytego.com",               "icon": "🔧", "iconType": "emoji", "notes": "Alex Xu's system design breakdowns. Required reading for senior eng interviews.", "tags": ["Learning", "Dev"] },
+    { "id": "lg-14", "name": "Refactoring.Guru",                          "url": "https://refactoring.guru",              "icon": "♻️", "iconType": "emoji", "notes": "Design patterns and refactoring with clear visual examples. Bookmark it.", "tags": ["Learning", "Dev"] }
+  ],
+  "notes": [
+    {
+      "id": "lg-note-1",
+      "title": "Learning Stack: How to Use This Pack",
+      "noteType": "note",
+      "content": "## The principle\n\nDon't collect resources — use them. Pick one deep track and go deep before adding another.\n\n## Recommended tracks\n\n**AI/ML track:** Karpathy Zero-to-Hero → fast.ai → arXiv abstracts daily\n\n**Eng leadership track:** Pragmatic Engineer → ByteByteGo → Paul Graham essays\n\n**Startup track:** YC Library → Stratechery → Paul Graham essays\n\n## Weekly habit\n- Mon–Fri: 20 min of focused reading (not scrolling)\n- One arXiv abstract per day — just the abstract\n- One PG essay per week — then write a 3-sentence reaction"
+    },
+    {
+      "id": "lg-note-2",
+      "title": "AI Prompt: Explain a paper simply",
+      "noteType": "ai-prompt",
+      "content": "\"Explain this research paper to me as if I'm a software engineer who has never read academic papers. Start with: what problem does it solve, why does it matter, and what's the core idea in plain English. Then give me one concrete example.\"\n\nExample: \"Explain 'Attention Is All You Need' to me as if I'm a software engineer who has never read academic papers...\""
+    }
+  ]
+}

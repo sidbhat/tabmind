@@ -1,0 +1,23 @@
+{
+  "id": "pack-stay-informed",
+  "name": "Stay Informed",
+  "description": "The best signal-to-noise sources across tech, business, and the world.",
+  "icon": "📰",
+  "color": "#D97706",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "si-1",  "name": "Hacker News",        "url": "https://news.ycombinator.com",         "icon": "🟠", "iconType": "emoji", "notes": "Tech community. Best comments in the world.", "tags": ["News", "Tech"] },
+    { "id": "si-2",  "name": "Stratechery",        "url": "https://stratechery.com",              "icon": "🧠", "iconType": "emoji", "notes": "Ben Thompson's analysis of tech strategy. The best in the business.", "tags": ["News", "Analysis"] },
+    { "id": "si-3",  "name": "MIT Technology Review","url": "https://www.technologyreview.com",   "icon": "🔬", "iconType": "emoji", "notes": "Deep science and technology reporting.", "tags": ["News", "Tech", "Science"] },
+    { "id": "si-4",  "name": "Bloomberg",          "url": "https://www.bloomberg.com",            "icon": "📊", "iconType": "emoji", "notes": "Finance and markets.", "tags": ["News", "Finance"] },
+    { "id": "si-5",  "name": "The Verge",          "url": "https://www.theverge.com",             "icon": "✅", "iconType": "emoji", "notes": "Consumer tech and culture.", "tags": ["News", "Tech"] },
+    { "id": "si-6",  "name": "Morning Brew",       "url": "https://www.morningbrew.com",          "icon": "☕", "iconType": "emoji", "notes": "Business news in 5 minutes. Daily newsletter.", "tags": ["News", "Business"] },
+    { "id": "si-7",  "name": "Product Hunt",       "url": "https://www.producthunt.com",          "icon": "🐱", "iconType": "emoji", "notes": "What launched today. Daily habit for product people.", "tags": ["News", "Products"] },
+    { "id": "si-8",  "name": "The Information",    "url": "https://www.theinformation.com",       "icon": "💡", "iconType": "emoji", "notes": "Premium journalism on Silicon Valley.", "tags": ["News", "Tech"] },
+    { "id": "si-9",  "name": "Import AI (Jack Clark)","url": "https://jack-clark.net",            "icon": "🤖", "iconType": "emoji", "notes": "Weekly AI research digest. Required reading.", "tags": ["News", "AI"] },
+    { "id": "si-10", "name": "TechCrunch",         "url": "https://techcrunch.com",               "icon": "💥", "iconType": "emoji", "notes": "Startup and VC news.", "tags": ["News", "Tech"] },
+    { "id": "si-11", "name": "Wired",              "url": "https://www.wired.com",                "icon": "🔌", "iconType": "emoji", "notes": "Long-form tech and culture journalism.", "tags": ["News", "Tech"] }
+  ],
+  "notes": []
+}

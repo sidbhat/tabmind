@@ -1,0 +1,43 @@
+{
+  "id": "pack-ai-career",
+  "name": "AI-Era Career",
+  "description": "Land a role in AI — compensation data, interview prep, hiring signals, and the job boards that actually have AI roles.",
+  "icon": "💼",
+  "color": "#0070f2",
+  "version": "2.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    { "id": "ac-1",  "name": "Levels.fyi",              "url": "https://www.levels.fyi",                       "icon": "📊", "iconType": "emoji", "notes": "Real verified compensation data for AI/ML roles. Check total comp (base + equity + bonus), not just base salary. The AI/ML engineer tracks are the most useful right now.", "tags": ["Career", "Salary"] },
+    { "id": "ac-2",  "name": "Wellfound",               "url": "https://wellfound.com",                        "icon": "🚀", "iconType": "emoji", "notes": "AI startup jobs with equity ranges shown upfront. Filter by 'AI/ML' and 'Series A-B' for the best risk/reward roles. The equity calculator is the most honest in the industry.", "tags": ["Career", "Jobs", "Startup"] },
+    { "id": "ac-3",  "name": "Hacker News — Who's Hiring", "url": "https://news.ycombinator.com/ask",          "icon": "🟠", "iconType": "emoji", "notes": "Monthly thread (first Monday). Search 'who is hiring' for current month. The AI/ML roles here are often better than anything on LinkedIn — remote-friendly, direct hiring managers.", "tags": ["Career", "Jobs", "Remote"] },
+    { "id": "ac-4",  "name": "interviewing.io",         "url": "https://interviewing.io",                      "icon": "🎤", "iconType": "emoji", "notes": "Anonymous mock interviews with engineers from Google, Meta, OpenAI. You can watch recordings of real interviews. The ML system design track is the most valuable for AI roles.", "tags": ["Career", "Interview"] },
+    { "id": "ac-5",  "name": "LeetCode",                "url": "https://leetcode.com",                         "icon": "🧩", "iconType": "emoji", "notes": "Do the Blind 75, then the NeetCode 150. For AI/ML roles: focus on arrays, trees, dynamic programming. Most AI companies still ask DSA — don't skip it because you know PyTorch.", "tags": ["Career", "Interview"] },
+    { "id": "ac-6",  "name": "NeetCode",                "url": "https://neetcode.io",                          "icon": "🎯", "iconType": "emoji", "notes": "Better than LeetCode for learning. The roadmap shows you what to study in order. Video explanations are clearer than the discussion solutions.", "tags": ["Career", "Interview"] },
+    { "id": "ac-7",  "name": "ML Interview Guide — confetti.ai", "url": "https://www.confetti.ai",             "icon": "🎓", "iconType": "emoji", "notes": "ML-specific interview prep: ML system design, case studies, statistics, probability. The 'ML System Design' section covers the questions that separate MLE from SWE candidates.", "tags": ["Career", "ML", "Interview"] },
+    { "id": "ac-8",  "name": "Teamblind",               "url": "https://www.teamblind.com",                    "icon": "🙈", "iconType": "emoji", "notes": "Anonymous tech forum. Real offer numbers, actual interview experiences at OpenAI/Anthropic/Google DeepMind, and brutal honest career advice. Noisy but high signal when filtered.", "tags": ["Career", "Community"] },
+    { "id": "ac-9",  "name": "LinkedIn Jobs",           "url": "https://www.linkedin.com/jobs",                "icon": "💼", "iconType": "emoji", "notes": "Set job alerts for 'AI Engineer', 'ML Engineer', 'LLM Engineer'. Use the 'Easy Apply' filter to move fast. The recruiter InMail response rate doubles if you've engaged with the company's posts.", "tags": ["Career", "Jobs"] },
+    { "id": "ac-10", "name": "Glassdoor",               "url": "https://www.glassdoor.com",                    "icon": "🔍", "iconType": "emoji", "notes": "Interview question databases are the most valuable feature. Search 'OpenAI engineer interview' to see real questions asked in the last 6 months. Not just vibes — actual interview prep.", "tags": ["Career", "Research"] },
+    { "id": "ac-11", "name": "The Pragmatic Engineer",  "url": "https://newsletter.pragmaticengineer.com",     "icon": "📧", "iconType": "emoji", "notes": "Gergely Orosz. The best signal on what companies are actually hiring, how levelling works, and what Big Tech looks for. Read the 'Compensation' and 'Job Hunting' archives.", "tags": ["Career", "Newsletter"] },
+    { "id": "ac-12", "name": "Teal HQ",                 "url": "https://www.tealhq.com",                       "icon": "🟢", "iconType": "emoji", "notes": "Job application tracker. Log every application, follow-up date, and status. The resume builder highlights missing keywords for ATS. The job hunt is a numbers game — track it like one.", "tags": ["Career", "Organization"] }
+  ],
+  "notes": [
+    {
+      "id": "ac-note-1",
+      "title": "How AI/ML roles actually differ — what to apply for",
+      "noteType": "note",
+      "content": "The AI role landscape in 2026\n\nAI/ML Engineer\nBuilds and maintains ML systems in production. Writes Python and occasionally CUDA. Deploying models, building inference pipelines, monitoring drift. Needs: MLOps, PyTorch basics, system design. Does NOT need: research ability.\n\nLLM/AI Application Engineer\nThe fastest-growing role. Integrates foundation models (Claude, GPT-4) into products using APIs, RAG, and agent frameworks. More software engineering than ML. Needs: API fluency, prompt engineering, RAG architecture, vector DBs. Does NOT need: training from scratch.\n\nML Research Engineer (MLE)\nWorks alongside researchers on model improvements, fine-tuning, evals. Closer to research. At OpenAI/Anthropic/DeepMind specifically. Needs: deep ML theory, publications a plus, CUDA. High bar, smaller market.\n\nAI Product Manager\nDrives the roadmap for AI features. Needs: ability to evaluate model outputs, understand latency/cost trade-offs, and write AI-specific acceptance criteria.\n\nCompensation reality check (2026, US)\n• LLM Engineer, startup Series A: $160–220k TC\n• AI/ML Engineer, Big Tech L5: $250–350k TC\n• Research Engineer, frontier lab: $350–600k TC\n• Equity can 10x any of these at the right startup"
+    },
+    {
+      "id": "ac-note-2",
+      "title": "The AI-era resume: what hiring managers actually look for",
+      "noteType": "note",
+      "content": "What makes an AI/ML resume stand out\n\nWhat almost everyone gets wrong\n• Listing tools (used LangChain, used Pinecone) without showing outcomes\n• No numbers — improved performance means nothing\n• Long bullet points explaining what the project was vs. what you did\n\nThe format that works\n[Action verb] + [what you built/changed] + [measurable outcome]\n\nStrong examples:\n• Replaced fine-tuned BERT classifier with Claude Haiku + few-shot prompting, reducing inference cost by 73% while maintaining 94% accuracy on our eval set\n• Built a RAG pipeline over 200k internal docs using pgvector; reduced support ticket response time from 4h to <10 min\n• Optimised prompt caching on 8-model ensemble, cutting monthly API spend from $4,200 to $900\n\nWeak example:\n• Worked on LLM integration project using LangChain and various tools\n\nWhat frontier labs look for specifically\n• Evidence of taste: you rejected a solution that worked because it was wrong\n• Evals: you measured your model changes, you didn't just deploy and hope\n• Scale: the problem was hard because of data size, latency, or reliability requirements"
+    },
+    {
+      "id": "ac-note-3",
+      "title": "AI Prompt: Tailor your resume to a job description",
+      "noteType": "ai-prompt",
+      "content": "I'm applying for an AI/ML engineering role. I'll give you the job description and my current resume bullet points. Help me rewrite my bullets to be specific, measurable, and directly relevant to what this company is looking for.\n\nFor each bullet: (1) identify if it's missing a metric or outcome, (2) suggest a rewrite that is concrete and quantified, (3) flag any skills in the JD I have but haven't mentioned.\n\n[paste the job description]\n\n[paste your current bullet points]\n\nThen separately ask: What are the 5 most likely interview questions for this specific role, and what would a strong answer include?"
+    }
+  ]
+}

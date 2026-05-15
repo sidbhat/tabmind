@@ -1,0 +1,24 @@
+{
+  "id": "pack-indie-hacker",
+  "name": "Indie Hacker",
+  "description": "Launch faster: Stripe, Supabase, Vercel, ProductHunt, and builder tools.",
+  "icon": "🛠",
+  "color": "#7C3AED",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "ih-1",  "name": "Stripe Dashboard",   "url": "https://dashboard.stripe.com",         "icon": "💳", "iconType": "emoji", "notes": "Payments, subscriptions, invoices.", "tags": ["Startup", "Payments"] },
+    { "id": "ih-2",  "name": "Supabase",           "url": "https://app.supabase.com",             "icon": "🟢", "iconType": "emoji", "notes": "Database, auth, storage, edge functions.", "tags": ["Startup", "Backend"] },
+    { "id": "ih-3",  "name": "Vercel",             "url": "https://vercel.com/dashboard",         "icon": "▲", "iconType": "emoji", "notes": "Deploy in seconds. Free tier is generous.", "tags": ["Startup", "Deploy"] },
+    { "id": "ih-4",  "name": "Product Hunt",       "url": "https://www.producthunt.com",          "icon": "🐱", "iconType": "emoji", "notes": "Launch here. Upvotes = early traction.", "tags": ["Startup", "Launch"] },
+    { "id": "ih-5",  "name": "Indie Hackers",      "url": "https://www.indiehackers.com",         "icon": "🛠", "iconType": "emoji", "notes": "Community of founders. Revenue-share stories, AMAs.", "tags": ["Startup", "Community"] },
+    { "id": "ih-6",  "name": "Lemon Squeezy",      "url": "https://www.lemonsqueezy.com",         "icon": "🍋", "iconType": "emoji", "notes": "Sell software and digital products. Handles VAT.", "tags": ["Startup", "Payments"] },
+    { "id": "ih-7",  "name": "Resend",             "url": "https://resend.com",                   "icon": "📧", "iconType": "emoji", "notes": "Transactional email API for developers.", "tags": ["Startup", "Email"] },
+    { "id": "ih-8",  "name": "Plausible Analytics","url": "https://plausible.io",                 "icon": "📈", "iconType": "emoji", "notes": "Privacy-first web analytics. GA alternative.", "tags": ["Startup", "Analytics"] },
+    { "id": "ih-9",  "name": "Loops",              "url": "https://loops.so",                     "icon": "🔄", "iconType": "emoji", "notes": "Email marketing for SaaS. Simple and fast.", "tags": ["Startup", "Email"] },
+    { "id": "ih-10", "name": "Notion",             "url": "https://notion.so",                    "icon": "📝", "iconType": "emoji", "notes": "Docs, wiki, roadmap — all in one.", "tags": ["Startup", "Docs"] },
+    { "id": "ih-11", "name": "Linear",             "url": "https://linear.app",                   "icon": "🔺", "iconType": "emoji", "notes": "Issue tracker that doesn't get in the way.", "tags": ["Startup", "PM"] },
+    { "id": "ih-12", "name": "Dub.co",             "url": "https://dub.co",                       "icon": "🔗", "iconType": "emoji", "notes": "Open-source link shortener with analytics.", "tags": ["Startup", "Tools"] }
+  ],
+  "notes": []
+}

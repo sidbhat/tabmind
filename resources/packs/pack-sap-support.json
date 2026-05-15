@@ -1,0 +1,87 @@
+{
+  "id": "pack-sap-support",
+  "name": "Support & AMS",
+  "description": "SAP Support and Application Management Services (AMS) operations toolkit",
+  "icon": "🔧",
+  "color": "#6B7280",
+  "version": "1.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    {
+      "icon": "6",
+      "id": "shortcut-ams-support-portal",
+      "name": "SAP Support Portal",
+      "notes": "Log incidents, search KBAs, download software. Main support entry point.",
+      "url": "https://support.sap.com/en/index.html"
+    },
+    {
+      "icon": "0",
+      "id": "shortcut-ams-sap-for-me",
+      "name": "SAP for Me",
+      "notes": "Incidents, system inventory, licenses, contracts, cloud availability — all in one place.",
+      "url": "https://me.sap.com/home"
+    },
+    {
+      "icon": "3",
+      "id": "shortcut-ams-community",
+      "name": "SAP Community",
+      "notes": "Peer Q&A, blog posts, best practices. Search before opening an incident.",
+      "url": "https://community.sap.com"
+    },
+    {
+      "icon": "7",
+      "id": "shortcut-ams-roadmaps",
+      "name": "SAP Roadmaps",
+      "notes": "Check upcoming fixes, feature delivery dates, and planned deprecations.",
+      "url": "https://roadmaps.sap.com"
+    },
+    {
+      "icon": "4",
+      "id": "shortcut-ams-api-hub",
+      "name": "SAP API Hub",
+      "notes": "Browse and test SAP APIs. Useful for interface troubleshooting and integration design.",
+      "url": "https://api.sap.com"
+    },
+    {
+      "icon": "5",
+      "id": "shortcut-ams-launchpad",
+      "name": "SAP ONE Support Launchpad",
+      "notes": "Direct access to SAP Notes, KBAs, software downloads, and maintenance planner.",
+      "url": "https://launchpad.support.sap.com"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-ams-severity-guide",
+      "title": "🚨 Incident Severity Guide (P1–P4)",
+      "content": "SAP Incident Priority Definitions & SLAs\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nP1 — VERY HIGH (Business Critical)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nDefinition: Production system completely down or core business process blocked.\nExamples:\n  • Full system outage (SAP cannot be accessed)\n  • Payroll cannot be run on payroll date\n  • All users locked out\n  • Data loss or corruption in production\nSLA: Initial response within 1 hour (SAP standard)\nAction: Call SAP Emergency Hotline IMMEDIATELY after logging\nRequired: System ID, SID, exact error, business impact statement\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nP2 — HIGH (Severe Business Impact)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nDefinition: Core function impaired, workaround exists but is unacceptable.\nExamples:\n  • Month-end close blocked\n  • Integration errors affecting >100 users\n  • Key reports producing wrong data\nSLA: Initial response within 4 hours\nAction: Log incident, monitor closely, escalate if no update in 4 hours\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nP3 — MEDIUM (Business Process Affected)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nDefinition: Non-critical function impaired, workaround is feasible.\nExamples:\n  • Single user cannot access a specific transaction\n  • Report has cosmetic error\n  • Non-urgent config question\nSLA: Initial response within 8 business hours\nAction: Standard incident process, no need to call\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nP4 — LOW (Informational / Enhancement)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nDefinition: General questions, how-to, or future enhancement requests.\nExamples:\n  • 'How do I configure X?'\n  • Feature requests\n  • Documentation clarification\nSLA: Best effort (may take days or weeks)\n\nP1 ESCALATION PATH:\n1. Log P1 incident at https://me.sap.com\n2. Call SAP Emergency: see Support Contacts in SAP for Me\n3. No response in 1hr → ask for Duty Manager\n4. Still no response → escalate to SAP Account Executive",
+      "noteType": "note",
+      "icon": "6",
+      "timestamp": 1748923200030
+    },
+    {
+      "id": "note-ams-basis-checks",
+      "title": "⚙️ SAP Basis Health Checks",
+      "content": "Common SAP Basis Health Check Transactions\n\nSYSTEM MONITORING:\n• SM21  — System Log (check for errors/warnings in last 24h)\n• SM50  — Work Process Overview (check for stuck processes)\n• SM66  — Global Work Process Overview (across all instances)\n• SM37  — Background Job Overview (check failed/cancelled jobs)\n• SM12  — Display and Delete Locks (check for stuck locks)\n• SM04  — User Overview (active sessions, force logoff if needed)\n\nPERFORMANCE:\n• ST05  — Performance Trace (SQL, RFC, enqueue tracing)\n• ST12  — ABAP Trace (performance bottleneck analysis)\n• SM35  — Batch Input Sessions (check failed BDC sessions)\n• AL08  — All Active Users in System (quick headcount)\n\nTRANSPORT:\n• STMS  — Transport Management System (import queue, status)\n• SE10  — Transport Organizer (find transport by object)\n• SCC1  — Client Copy (intra-system, for config copies)\n\nSECURITY:\n• SUIM  — User Information System (who has which auth)\n• PFCG  — Role Maintenance (check role assignments)\n• SU53  — Authorization Check Failure Display (share with users)\n• SM19  — Security Audit Log Configuration\n\nDAILY CHECKLIST:\n☐ SM21 — No critical system log errors\n☐ SM37 — No unexplained failed background jobs\n☐ SM50 — No processes in PRIV status >30 min\n☐ SM12 — No stale locks >1 hour\n☐ STMS — No failed transports in queue\n☐ AL08 — User count within expected range",
+      "noteType": "note",
+      "icon": "7",
+      "timestamp": 1748923200031
+    },
+    {
+      "id": "note-ams-transport-checklist",
+      "title": "🚢 Transport Management Checklist",
+      "content": "SAP Transport Request — Import Checklist (STMS)\n\nBEFORE IMPORTING:\n☐ Change request reviewed and approved (change ticket attached)\n☐ Transport tested in DEV → QAS pipeline first\n☐ UAT sign-off obtained (for PRD imports)\n☐ Rollback plan documented\n☐ Maintenance window confirmed (for risky changes)\n☐ Backup / system snapshot taken (for large config changes)\n☐ Affected users/teams notified\n\nIMPORT STEPS IN STMS:\n1. STMS → Overview → Imports → Select target system\n2. Add transport to import queue (if not already there)\n3. Select transport → Import (truck icon)\n4. Set import options:\n   ☐ Leave import queue entry after import\n   ☐ Overwrite originals (usually NOT checked)\n   ☐ Execute import in background\n5. Monitor via STMS or SM37 (job: RDDIMPDP)\n6. Check return code:\n   • 0 = Success\n   • 4 = Warning (review carefully)\n   • 8 = Error (investigate before proceeding)\n   • 12/16 = Critical — stop and investigate\n\nAFTER IMPORTING:\n☐ Check STMS return code (0 or 4 acceptable)\n☐ Smoke test key affected transaction\n☐ Check SM21 for errors related to the import\n☐ Update change ticket with import status + timestamp\n☐ Notify requester\n\nCOMMON ISSUES:\n❌ RC=8 on PRD → Check STMS log detail, compare with QAS import\n❌ 'Object locked' → SM12 to release or ask owner to release\n❌ 'User has no authorization' → SU53 to identify missing auth object\n❌ Transport missing from queue → Check SE10, add manually via STMS\n\nKEY T-CODES:\n• STMS — Transport overview\n• SE10  — Display transport by request number\n• SE09  — Workbench organizer",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1748923200032
+    },
+    {
+      "id": "note-ams-weekly-health-check",
+      "title": "📊 Weekly Health Check Template",
+      "content": "SAP AMS Weekly Health Check Report\nPeriod: [WEEK OF ___________]\nPrepared By: ___________\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n1. SYSTEM AVAILABILITY\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• Planned Downtime:   ___________\n• Unplanned Outages:  ___________\n• Uptime This Week:   ____%\n• SAP Cloud Status:   https://me.sap.com/app/availability\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n2. BACKGROUND JOBS (SM37)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• Total jobs run:     ___________\n• Successful:         ___________\n• Failed / Cancelled: ___________ (list below)\n\nFailed Jobs (Name | Date | Root Cause | Resolution):\n  1. ___________\n  2. ___________\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n3. INTERFACE / INTEGRATION ERRORS\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• Total messages:     ___________\n• Errors:             ___________\n• Reprocessed:        ___________\n• Pending resolution: ___________\n\nTop Errors (Interface | Count | Status):\n  1. ___________\n  2. ___________\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n4. INCIDENT SUMMARY\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• New this week:      ___________\n• Resolved:           ___________\n• P1 incidents:       ___________\n• P2 incidents:       ___________\n• Open > 7 days:      ___________\n• Top recurring issue: ___________\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n5. TRANSPORT ACTIVITY (STMS)\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n• DEV→QAS imports:    ___________\n• QAS→PRD imports:    ___________\n• Failed imports:     ___________\n\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n6. ACTION ITEMS FOR NEXT WEEK\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n  1. ___________\n  2. ___________\n  3. ___________",
+      "noteType": "note",
+      "icon": "4",
+      "timestamp": 1748923200033
+    }
+  ]
+}

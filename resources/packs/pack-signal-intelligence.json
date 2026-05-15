@@ -1,0 +1,42 @@
+{
+  "id": "pack-signal-intelligence",
+  "name": "Signal Intelligence",
+  "description": "The sources that tell you what's actually happening in AI and tech — before it becomes consensus. No noise.",
+  "icon": "📡",
+  "color": "#D97706",
+  "version": "2.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    { "id": "si-1",  "name": "Hacker News",              "url": "https://news.ycombinator.com",                 "icon": "🟠", "iconType": "emoji", "notes": "Still the best single page on the internet for technical signal. Skip the hot takes — the best content is in the comments, not the submissions. Sort by 'comments' to find the most debated ideas.", "tags": ["Signal", "Tech"] },
+    { "id": "si-2",  "name": "Stratechery",              "url": "https://stratechery.com",                      "icon": "🧠", "iconType": "emoji", "notes": "Ben Thompson's weekly analysis is the most consistent signal on tech strategy. Free articles are 70% as good as paid. If you only read one analyst, read this one. The AI Daily Update is worth the subscription.", "tags": ["Signal", "Strategy"] },
+    { "id": "si-3",  "name": "Import AI — Jack Clark",   "url": "https://jack-clark.net",                       "icon": "🤖", "iconType": "emoji", "notes": "Weekly AI research digest from a co-founder of Anthropic. Filters the arXiv noise to the 5–10 papers actually worth reading. The commentary is better than the summaries.", "tags": ["Signal", "AI", "Research"] },
+    { "id": "si-4",  "name": "The Batch — DeepLearning.ai", "url": "https://www.deeplearning.ai/the-batch",    "icon": "📬", "iconType": "emoji", "notes": "Andrew Ng's weekly AI newsletter. Curates the most significant research, product launches, and policy developments. Better signal/noise than any AI Twitter list.", "tags": ["Signal", "AI", "Newsletter"] },
+    { "id": "si-5",  "name": "arXiv cs.AI/cs.LG",        "url": "https://arxiv.org/list/cs.LG/recent",          "icon": "📄", "iconType": "emoji", "notes": "Primary source for ML research. Don't read everything — read the abstract of the top 5 papers daily (2 min). Use Semantic Scholar or Connected Papers to follow citation trees on papers that matter.", "tags": ["Signal", "Research", "AI"] },
+    { "id": "si-6",  "name": "Anthropic Research",       "url": "https://www.anthropic.com/research",           "icon": "🔬", "iconType": "emoji", "notes": "The primary source for interpretability and alignment research. The 'Scaling Monosemanticity' and 'Sleeper Agents' papers are required reading for anyone building on Claude or thinking about AI safety.", "tags": ["Signal", "AI", "Research"] },
+    { "id": "si-7",  "name": "Lenny's Newsletter",       "url": "https://www.lennysnewsletter.com",             "icon": "📧", "iconType": "emoji", "notes": "Best product management signal from someone who has seen 1000+ product reviews. The archives on 'what makes a great PM' and 'how to think about metrics' are worth reading in full.", "tags": ["Signal", "Product"] },
+    { "id": "si-8",  "name": "The Pragmatic Engineer",   "url": "https://newsletter.pragmaticengineer.com",     "icon": "⚙️", "iconType": "emoji", "notes": "Gergely Orosz. The best signal on engineering culture, compensation, and how Big Tech actually works internally. The 'Real World Engineering Challenges' series is the best system design content outside of books.", "tags": ["Signal", "Engineering"] },
+    { "id": "si-9",  "name": "Bloomberg Technology",     "url": "https://www.bloomberg.com/technology",         "icon": "📊", "iconType": "emoji", "notes": "Financial and regulatory context for tech. When AI policy and funding matters to your work, Bloomberg has the most accurate sourcing. The AI/ML-specific feed is worth bookmarking separately.", "tags": ["Signal", "Finance", "Policy"] },
+    { "id": "si-10", "name": "Interconnects — Nathan Lambert", "url": "https://www.interconnects.ai",           "icon": "🔗", "iconType": "emoji", "notes": "RLHF and LLM alignment research explained. Nathan Lambert (Allen Institute) writes the clearest technical breakdowns of training and fine-tuning research. Essential if you're working close to models.", "tags": ["Signal", "AI", "Research"] },
+    { "id": "si-11", "name": "MIT Technology Review",    "url": "https://www.technologyreview.com",             "icon": "🏛️", "iconType": "emoji", "notes": "The best science and technology journalism for readers who want primary sources, not takes. The AI reporting is grounded in actual research, not press releases.", "tags": ["Signal", "Science", "Tech"] }
+  ],
+  "notes": [
+    {
+      "id": "si-note-1",
+      "title": "Information diet: stay current without wasting time",
+      "noteType": "note",
+      "content": "The system that works\n\nDaily (10 minutes)\n• Hacker News front page — scan titles, click what surprises you\n• arXiv cs.LG — read 5 abstracts only. Don't get pulled into full papers.\n\nWeekly (30 minutes)\n• Import AI — Jack Clark's digest\n• The Batch — Andrew Ng's picks\n• Pragmatic Engineer or Stratechery — alternating\n• Lenny's Newsletter — product and growth\n\nMonthly (2 hours)\n• Read one actual research paper in full — use Claude to help navigate it\n• Read the Anthropic and OpenAI research pages for new releases\n\nThe rule that matters\nYou are not falling behind if you don't read everything. You are falling behind if you read a lot and retain nothing.\n\nFor every piece of content: what's the one thing I'd tell someone tomorrow? If you can't answer, skip it.\n\nSources to cut\n• AI Twitter/X — mostly vibes, misinformation, and marketing\n• Most AI YouTube — often 2 weeks behind the written sources\n• AI weekly roundup newsletters — by definition curating last week's noise"
+    },
+    {
+      "id": "si-note-2",
+      "title": "Reading research papers as an engineer (not a researcher)",
+      "noteType": "note",
+      "content": "How to extract value from papers without a PhD\n\nThe 20-minute paper read\n1. Abstract (2 min) — what problem, what result, why it matters\n2. Introduction, last 2 paragraphs (2 min) — summary of contributions\n3. Figures and tables only (5 min) — the key results are almost always in the figures\n4. Conclusion (3 min) — limitations and future work tells you what they couldn't solve\n5. Skip — related work, proofs, full methodology unless you need to reproduce it\n\nPapers worth reading fully (the short list)\n• Attention Is All You Need — the transformer architecture\n• Constitutional AI (Anthropic) — how Claude is trained\n• Scaling Laws for Neural Language Models — why model size matters\n• Retrieval-Augmented Generation — the RAG paper\n• ReAct: Reasoning and Acting — how tool-use agents work\n\nUsing Claude to read papers\nPaste the abstract + conclusion and ask:\nExplain this paper to me as if I'm a software engineer. What problem does it solve, what's the key idea, and what should I actually do differently because of this research?"
+    },
+    {
+      "id": "si-note-3",
+      "title": "AI Prompt: Summarise any article or paper",
+      "noteType": "ai-prompt",
+      "content": "I'm going to paste an article or research paper. Give me:\n1. The core claim or finding in one sentence\n2. Why it matters — what changes if this is true?\n3. The strongest counterargument or limitation\n4. One concrete thing I should do or think differently because of this\n\nDo not just summarise. Tell me what to do with this information.\n\n[paste article or paper text]"
+    }
+  ]
+}

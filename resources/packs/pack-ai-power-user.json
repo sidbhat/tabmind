@@ -1,0 +1,32 @@
+{
+  "id": "pack-ai-power-user",
+  "name": "AI Power User",
+  "description": "ChatGPT, Claude, Gemini, Perplexity and every AI tool you need daily.",
+  "icon": "🤖",
+  "color": "#7C3AED",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "ai-1",  "name": "ChatGPT",           "url": "https://chat.openai.com",              "icon": "💬", "iconType": "emoji", "notes": "OpenAI's flagship chat interface.", "tags": ["AI", "Chat"] },
+    { "id": "ai-2",  "name": "Claude",             "url": "https://claude.ai",                    "icon": "🟣", "iconType": "emoji", "notes": "Anthropic's Claude — best for long documents and coding.", "tags": ["AI", "Chat"] },
+    { "id": "ai-3",  "name": "Gemini",             "url": "https://gemini.google.com",            "icon": "🔷", "iconType": "emoji", "notes": "Google's multimodal AI with deep Search integration.", "tags": ["AI", "Chat"] },
+    { "id": "ai-4",  "name": "Perplexity",         "url": "https://www.perplexity.ai",            "icon": "🔍", "iconType": "emoji", "notes": "AI search with citations. Best for factual research.", "tags": ["AI", "Search"] },
+    { "id": "ai-5",  "name": "Cursor",             "url": "https://www.cursor.com",               "icon": "⌨️", "iconType": "emoji", "notes": "AI-first code editor built on VS Code.", "tags": ["AI", "Dev"] },
+    { "id": "ai-6",  "name": "v0 by Vercel",       "url": "https://v0.dev",                       "icon": "▲", "iconType": "emoji", "notes": "Generate UI components with AI. Instant React output.", "tags": ["AI", "Dev"] },
+    { "id": "ai-7",  "name": "Midjourney",         "url": "https://www.midjourney.com",           "icon": "🎨", "iconType": "emoji", "notes": "Best image generation quality.", "tags": ["AI", "Images"] },
+    { "id": "ai-8",  "name": "ElevenLabs",         "url": "https://elevenlabs.io",                "icon": "🎙️", "iconType": "emoji", "notes": "Realistic AI voice generation and cloning.", "tags": ["AI", "Audio"] },
+    { "id": "ai-9",  "name": "Hugging Face",       "url": "https://huggingface.co",               "icon": "🤗", "iconType": "emoji", "notes": "Open-source model hub. 500k+ models, datasets, spaces.", "tags": ["AI", "Models"] },
+    { "id": "ai-10", "name": "OpenAI Platform",    "url": "https://platform.openai.com",          "icon": "⚙️", "iconType": "emoji", "notes": "API docs, usage, billing, and playground.", "tags": ["AI", "Dev"] },
+    { "id": "ai-11", "name": "Anthropic Console",  "url": "https://console.anthropic.com",        "icon": "🟠", "iconType": "emoji", "notes": "Claude API access, usage metrics, and prompt testing.", "tags": ["AI", "Dev"] },
+    { "id": "ai-12", "name": "Replicate",          "url": "https://replicate.com",                "icon": "🔁", "iconType": "emoji", "notes": "Run open-source AI models via API. Pay per second.", "tags": ["AI", "Models"] },
+    { "id": "ai-13", "name": "NotebookLM",         "url": "https://notebooklm.google.com",        "icon": "📓", "iconType": "emoji", "notes": "Google's AI research assistant. Upload docs, ask questions.", "tags": ["AI", "Research"] }
+  ],
+  "notes": [
+    {
+      "id": "ai-note-1",
+      "title": "Which AI to use for what",
+      "noteType": "note",
+      "content": "## Quick reference\n\n**Writing & editing:** Claude (long context) or ChatGPT-4o\n**Coding:** Cursor or Claude\n**Research with sources:** Perplexity\n**Image generation:** Midjourney\n**Voice/audio:** ElevenLabs\n**Running open models:** Replicate or Hugging Face\n**Document Q&A:** NotebookLM\n\n## Cost tips\n- Claude Haiku and GPT-4o Mini are 10-20x cheaper for simple tasks\n- Use the free tiers to test before committing to paid"
+    }
+  ]
+}

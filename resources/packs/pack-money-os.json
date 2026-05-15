@@ -1,0 +1,41 @@
+{
+  "id": "pack-money-os",
+  "name": "Money OS",
+  "description": "The financial operating system for tech professionals — invest, track, and understand money like an engineer.",
+  "icon": "💰",
+  "color": "#10B981",
+  "version": "2.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    { "id": "mo-1",  "name": "Fidelity",                "url": "https://www.fidelity.com",                     "icon": "🏦", "iconType": "emoji", "notes": "Zero-fee brokerage with fractional shares and a superb index fund selection. FZROX (total market, 0% ER) and FZILX (international, 0% ER) are the best zero-cost index funds in existence.", "tags": ["Finance", "Investing", "Brokerage"] },
+    { "id": "mo-2",  "name": "TradingView",             "url": "https://www.tradingview.com",                  "icon": "📈", "iconType": "emoji", "notes": "The best free charting tool. For long-term investors: use the 'performance vs SPY' comparison to reality-check any individual stock thesis. The economic calendar is essential before Fed announcements.", "tags": ["Finance", "Investing", "Charts"] },
+    { "id": "mo-3",  "name": "Portfolio Visualizer",    "url": "https://www.portfoliovisualizer.com",           "icon": "📊", "iconType": "emoji", "notes": "Backtest any portfolio allocation with real historical data. Run a Monte Carlo simulation before making a major allocation change. Free and no account required.", "tags": ["Finance", "Investing", "Tools"] },
+    { "id": "mo-4",  "name": "YNAB",                    "url": "https://app.youneedabudget.com",               "icon": "📋", "iconType": "emoji", "notes": "Zero-based budgeting — every dollar gets a job before you spend it. The Rule 4 (age your money) concept alone changes how most engineers think about their cash position. $99/year, pays for itself in the first month.", "tags": ["Finance", "Budget"] },
+    { "id": "mo-5",  "name": "Empower (Personal Capital)", "url": "https://www.empower.com",                   "icon": "🏛️", "iconType": "emoji", "notes": "Free net worth tracker that connects to all accounts. The Investment Checkup tool shows hidden fees in your 401k. The Fee Analyser has found thousands of dollars in hidden costs for most engineers who try it.", "tags": ["Finance", "Tracking", "Net Worth"] },
+    { "id": "mo-6",  "name": "Bogleheads Forum",        "url": "https://www.bogleheads.org/forum/index.php",   "icon": "🎯", "iconType": "emoji", "notes": "The highest signal/noise ratio personal finance community on the internet. Read the wiki before asking questions. The 3-fund portfolio (US total market + international + bonds) is the answer to 90% of questions here.", "tags": ["Finance", "Community", "Learning"] },
+    { "id": "mo-7",  "name": "r/personalfinance wiki",  "url": "https://www.reddit.com/r/personalfinance/wiki/index", "icon": "📖", "iconType": "emoji", "notes": "The best free personal finance guide online. The 'Prime Directive' flowchart tells you exactly what to do with your money in order: emergency fund → 401k match → high-interest debt → Roth IRA → HSA → rest.", "tags": ["Finance", "Learning"] },
+    { "id": "mo-8",  "name": "Compound Interest Calculator (SEC)", "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator", "icon": "🧮", "iconType": "emoji", "notes": "The only calculator that changes how engineers think about money. Run this: $1000/month invested at 8% average return for 30 years. The number will surprise you. Then run it starting 10 years earlier.", "tags": ["Finance", "Planning", "Tools"] },
+    { "id": "mo-9",  "name": "Equity Calculator — Carta", "url": "https://carta.com/equity",                   "icon": "📑", "iconType": "emoji", "notes": "Understand your startup equity before negotiating. Model your payout at different exit scenarios. Most engineers under-negotiate because they don't model the actual expected value of their options.", "tags": ["Finance", "Equity", "Startup"] },
+    { "id": "mo-10", "name": "Monarch Money",           "url": "https://www.monarchmoney.com",                 "icon": "👑", "iconType": "emoji", "notes": "Modern Mint replacement. Tracks spending across all accounts, shows you category trends, and calculates your true savings rate month by month. The clean UI makes it the easiest budgeting app to actually stick with.", "tags": ["Finance", "Budget", "Tracking"] }
+  ],
+  "notes": [
+    {
+      "id": "mo-note-1",
+      "title": "The tech professional's financial checklist",
+      "noteType": "note",
+      "content": "In priority order — do this first, then the next thing\n\n1. Emergency fund first\n3–6 months of expenses in a high-yield savings account (HYSA). Ally, Marcus, or Fidelity Cash Management. Not in investments. Not in checking. Separate account you don't look at.\n\n2. Capture the 401k match\nThis is a 50–100% instant return. No investment beats it. Max the match before anything else.\n\n3. Pay off high-interest debt\nAnything above ~5% APR. Credit cards (18–29% APR) before everything else. Student loans: depends on rate.\n\n4. HSA if eligible\nTriple tax advantage: deductible → grows tax-free → withdrawals tax-free for medical. Invest it in index funds, don't keep it in cash. It's a second retirement account.\n\n5. Max Roth IRA ($7k/year in 2026)\nBack-door Roth if over the income limit. FZROX + FZILX in Fidelity. Don't touch it.\n\n6. Max 401k ($23,500/year in 2026)\nIndex funds only. Lowest expense ratio available. Ignore target-date funds if they have ER > 0.10%.\n\n7. Taxable brokerage\nOnly after the above. Same index fund strategy. Tax-loss harvest in down years.\n\nThe single insight most engineers miss\nThe gap between someone who starts investing at 22 vs 32 is not 10 years of returns. It's the compound growth on those 10 years for the next 30 years. Start now, even with $100/month."
+    },
+    {
+      "id": "mo-note-2",
+      "title": "Negotiating startup equity: what the offer sheet actually means",
+      "noteType": "note",
+      "content": "Reading a startup equity offer\n\nWhat you need to know (insist on getting this)\n1. Number of shares offered — meaningless without the next two items\n2. Total shares outstanding — so you can calculate your % ownership\n3. Current preferred valuation (409A) — what a share is worth today\n4. Liquidation preference — do investors get paid back before you do?\n5. Cliff and vesting — standard is 1yr cliff, 4yr total. Less than 4yr is rare and good.\n\nThe math that matters\nYour % = shares offered / total shares outstanding\nPaper value today = shares × 409A price\nExpected value = (exit probability × exit price × your %) - exercise cost - taxes\n\nRed flags in equity offers\n• More than 1x liquidation preference (double-dip is a sign of desperation at last round)\n• No information about total outstanding shares\n• Options expiring 90 days after leaving (industry is moving to 5–10 years)\n• No acceleration on acquisition (double-trigger is standard)\n\nReality check\nMost startup equity is worth zero. Price it at zero in your head. Negotiate for base salary as if equity doesn't exist. If it pays out, it's a bonus."
+    },
+    {
+      "id": "mo-note-3",
+      "title": "AI Prompt: Analyse a financial decision",
+      "noteType": "ai-prompt",
+      "content": "Help me think through this financial decision clearly: [describe your decision — e.g. should I pay off student loans or invest, should I exercise my ISOs now, should I buy or rent]\n\nI'll give you my numbers. Give me: (1) the key assumptions I'm making and whether they're reasonable, (2) the expected value calculation showing both paths, (3) the non-financial factors I should weigh, (4) what information I'm missing that would change the analysis.\n\nDon't tell me what to do — help me think through it properly.\n\nMy situation:\n• [age, income, tax bracket]\n• [relevant assets/debts]\n• [specific question details]"
+    }
+  ]
+}

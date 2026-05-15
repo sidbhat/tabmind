@@ -1,0 +1,37 @@
+{
+  "id": "pack-ai-first-devops",
+  "name": "AI-First DevOps",
+  "description": "Infrastructure for teams shipping AI products — observability, edge, secrets, and CI/CD that doesn't get in the way.",
+  "icon": "☁️",
+  "color": "#0070f2",
+  "version": "2.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    { "id": "do-1",  "name": "GitHub Actions",          "url": "https://github.com/features/actions",          "icon": "⚡", "iconType": "emoji", "notes": "CI/CD built into GitHub. The matrix strategy runs tests across Node versions in parallel. Use `actions/cache` for npm/pip — cuts build times by 60–80%.", "tags": ["DevOps", "CI/CD"] },
+    { "id": "do-2",  "name": "Cloudflare Dashboard",    "url": "https://dash.cloudflare.com",                  "icon": "🟡", "iconType": "emoji", "notes": "DNS, CDN, DDoS protection, Workers (edge compute), R2 (S3-compatible storage at 10x lower cost), and D1 (SQLite at the edge). One account handles all of it.", "tags": ["DevOps", "Edge", "Cloud"] },
+    { "id": "do-3",  "name": "Langfuse",                "url": "https://langfuse.com",                         "icon": "🔭", "iconType": "emoji", "notes": "Open-source observability for LLM apps. Traces every Claude/GPT call: latency, cost, token usage, errors. The only way to know if your prompts are actually working in prod.", "tags": ["DevOps", "AI", "Observability"] },
+    { "id": "do-4",  "name": "Upstash",                 "url": "https://console.upstash.com",                  "icon": "🔴", "iconType": "emoji", "notes": "Serverless Redis and Kafka. Per-request pricing means it's free at low volume. Use Redis for AI response caching and rate limiting — saves 40–60% on API costs.", "tags": ["DevOps", "Cache", "DB"] },
+    { "id": "do-5",  "name": "Doppler",                 "url": "https://dashboard.doppler.com",                "icon": "🔐", "iconType": "emoji", "notes": "Secrets manager that syncs to Vercel, AWS, GitHub Actions, and your local .env automatically. Never commit secrets again. The developer experience is far better than AWS Secrets Manager.", "tags": ["DevOps", "Security"] },
+    { "id": "do-6",  "name": "Fly.io",                  "url": "https://fly.io/dashboard",                     "icon": "🪁", "iconType": "emoji", "notes": "Deploy Docker containers globally in minutes. Better for long-running services (Python FastAPI, websocket servers) than Vercel's function model. GPU instances available for inference.", "tags": ["DevOps", "Deploy", "Cloud"] },
+    { "id": "do-7",  "name": "Docker Hub",              "url": "https://hub.docker.com",                       "icon": "🐳", "iconType": "emoji", "notes": "Container registry and base image source. When deploying AI models: use official HuggingFace images as your base. Pin image versions in production — never use `latest`.", "tags": ["DevOps", "Containers"] },
+    { "id": "do-8",  "name": "Inngest",                 "url": "https://www.inngest.com",                      "icon": "🌀", "iconType": "emoji", "notes": "Background jobs, scheduled tasks, and event-driven workflows with automatic retries. Critical for AI apps: wrap your LLM calls in Inngest steps to handle rate limit retries gracefully.", "tags": ["DevOps", "Jobs", "AI"] },
+    { "id": "do-9",  "name": "Sentry",                  "url": "https://sentry.io",                            "icon": "🚨", "iconType": "emoji", "notes": "Error tracking with stack traces, user context, and release tracking. The AI issue assistant groups related errors and suggests fixes. Free tier handles small production apps.", "tags": ["DevOps", "Monitoring"] },
+    { "id": "do-10", "name": "Grafana Cloud",           "url": "https://grafana.com",                          "icon": "📊", "iconType": "emoji", "notes": "Metrics, logs, and traces in one place. Use with Prometheus for infra metrics. The free tier (14-day retention) is enough for most teams under 1M events/month.", "tags": ["DevOps", "Monitoring"] },
+    { "id": "do-11", "name": "Terraform Registry",      "url": "https://registry.terraform.io",                "icon": "🏗️", "iconType": "emoji", "notes": "IaC modules for every cloud provider. If you're on AWS: the `vpc` and `ecs` modules save days. Use `terraform plan` output as your change review — never apply blindly.", "tags": ["DevOps", "IaC"] },
+    { "id": "do-12", "name": "Neon — Serverless Postgres", "url": "https://neon.tech",                         "icon": "🌿", "iconType": "emoji", "notes": "Serverless Postgres with branching. Create a database branch per PR for isolated testing — exactly like git branches but for your schema. Scales to zero when idle.", "tags": ["DevOps", "Database"] }
+  ],
+  "notes": [
+    {
+      "id": "do-note-1",
+      "title": "AI app observability: what to instrument",
+      "noteType": "note",
+      "content": "What to track in every AI production app\n\nThe metrics that matter\n1. LLM latency p50/p95 — users feel anything over 3s. Use streaming to mask it.\n2. Token usage per request — your cost per user session. Set alerts if it spikes.\n3. Error rate by model — rate limit errors vs API errors tell different stories.\n4. Cache hit rate — if you're not caching prompt prefixes, you're wasting money.\n5. Prompt evaluation scores — track quality, not just availability.\n\nThe Langfuse + Sentry combo\n• Langfuse — every LLM call: input, output, latency, cost, model, user\n• Sentry — every exception: stack trace, user context, request payload\n• Together they cover: did it work? (Sentry) + did it work well? (Langfuse)\n\nRate limiting AI endpoints\nWithout rate limiting you will get a surprise API bill. Use Upstash Redis:\nconst ratelimit = new Ratelimit({redis: Redis.fromEnv(), limiter: Ratelimit.slidingWindow(10, '1 m')})\n[example code]"
+    },
+    {
+      "id": "do-note-2",
+      "title": "Reducing LLM API costs in production",
+      "noteType": "note",
+      "content": "Cost optimisation without sacrificing quality\n\n1. Prompt caching (biggest lever)\nAnthropic's prompt caching reduces costs by 50–80% for repeated context.\nCache your system prompt + any static documents. Costs 25% more to write the cache, then 90% less to read it. ROI kicks in after ~2 requests.\n\n2. Model routing\nNot every task needs Opus or GPT-4. Route by complexity:\n• Classification, extraction, routing → Haiku / GPT-4o Mini\n• Drafting, summarisation, Q&A → Sonnet / GPT-4o\n• Complex reasoning, code review, analysis → Opus / o1\nLiteLLM handles this with a single config file.\n\n3. Response caching\nCache deterministic queries in Redis (Upstash). If 20% of your users ask the same question, you pay for 1 LLM call, not 20.\n\n4. Batch API\nAnthropic and OpenAI both offer batch APIs at 50% discount for non-real-time workloads. Use for: nightly data processing, evaluation runs, bulk document analysis.\n\n5. Output length control\nShort system prompt instruction: Be concise. Answer in the fewest words that are still complete. Reduces output tokens by 20–40% with no quality loss."
+    }
+  ]
+}

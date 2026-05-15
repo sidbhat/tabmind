@@ -1,0 +1,45 @@
+{
+  "id": "pack-ai-github-repos",
+  "name": "AI GitHub Repos",
+  "description": "The repos that actually teach you how LLMs work — not star lists, a reading order.",
+  "icon": "⭐",
+  "color": "#3B82F6",
+  "version": "2.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    { "id": "ag-1",  "name": "nanoGPT — Karpathy",             "url": "https://github.com/karpathy/nanoGPT",                              "icon": "🧠", "iconType": "emoji", "notes": "~300 lines. Trains a real GPT-2. The single best 'learn by reading' repo for understanding transformers. Start here.", "tags": ["AI", "LLMs", "Learning"] },
+    { "id": "ag-2",  "name": "llm.c — Karpathy",               "url": "https://github.com/karpathy/llm.c",                                "icon": "⚙️", "iconType": "emoji", "notes": "GPT-2 training in pure C/CUDA. After nanoGPT, read this to understand what's actually happening at the metal level. Humbling and clarifying.", "tags": ["AI", "LLMs", "Systems"] },
+    { "id": "ag-3",  "name": "anthropic-cookbook",              "url": "https://github.com/anthropics/anthropic-cookbook",                 "icon": "🍳", "iconType": "emoji", "notes": "Working code for every major Claude API feature: tool use, RAG, caching, vision, batch processing. The fastest way to get Claude into production.", "tags": ["AI", "Claude", "Dev"] },
+    { "id": "ag-4",  "name": "openai-cookbook",                 "url": "https://github.com/openai/openai-cookbook",                        "icon": "📖", "iconType": "emoji", "notes": "OpenAI's practical patterns: embeddings, fine-tuning, function calling, RAG pipelines. Provider-independent patterns apply anywhere.", "tags": ["AI", "OpenAI", "Dev"] },
+    { "id": "ag-5",  "name": "llama.cpp — ggerganov",           "url": "https://github.com/ggerganov/llama.cpp",                           "icon": "🦙", "iconType": "emoji", "notes": "Run LLaMA, Mistral, Gemma locally. The standard for offline inference. Understand quantization (Q4, Q8) by reading the README — it's better than any blog post.", "tags": ["AI", "Local", "Inference"] },
+    { "id": "ag-6",  "name": "transformers — HuggingFace",      "url": "https://github.com/huggingface/transformers",                      "icon": "🤗", "iconType": "emoji", "notes": "The library. 500k+ stars, 300k+ models. Read the source for BERT/GPT implementations to understand how the academic papers map to real code.", "tags": ["AI", "LLMs", "Library"] },
+    { "id": "ag-7",  "name": "LiteLLM — BerriAI",              "url": "https://github.com/BerriAI/litellm",                               "icon": "⚡", "iconType": "emoji", "notes": "One unified API to call Claude, GPT-4, Gemini, Mistral, and 100+ other models. Handles fallbacks, retries, cost tracking. Use it in production from day one.", "tags": ["AI", "Dev", "Tools"] },
+    { "id": "ag-8",  "name": "DSPy — Stanford",                 "url": "https://github.com/stanfordnlp/dspy",                              "icon": "🔬", "iconType": "emoji", "notes": "Programmatic prompt optimisation. Instead of hand-writing prompts, DSPy optimises them automatically given examples. Genuinely novel — read the paper alongside the repo.", "tags": ["AI", "Research", "Prompts"] },
+    { "id": "ag-9",  "name": "smolagents — HuggingFace",        "url": "https://github.com/huggingface/smolagents",                        "icon": "🤖", "iconType": "emoji", "notes": "Minimal agent framework (~1000 lines). Read the source to understand how tool-calling agents actually work before reaching for LangChain.", "tags": ["AI", "Agents", "Learning"] },
+    { "id": "ag-10", "name": "system-design-primer",            "url": "https://github.com/donnemartin/system-design-primer",              "icon": "🏗️", "iconType": "emoji", "notes": "Still the best. 280k+ stars. Required before any senior engineering interview. The section on designing a news feed is a masterclass in trade-offs.", "tags": ["Dev", "System Design", "Learning"] },
+    { "id": "ag-11", "name": "The Algorithms — Python",         "url": "https://github.com/TheAlgorithms/Python",                          "icon": "📐", "iconType": "emoji", "notes": "Clean, readable implementations of every algorithm in Python. Better than textbooks for seeing how the code actually looks when written well.", "tags": ["Dev", "Algorithms", "Learning"] },
+    { "id": "ag-12", "name": "awesome-llm-apps",                "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",                 "icon": "✨", "iconType": "emoji", "notes": "Curated real-world LLM app examples: RAG, agents, voice, multimodal. Each has working code. Best place to find a reference implementation before building.", "tags": ["AI", "Apps", "Reference"] },
+    { "id": "ag-13", "name": "browser-use",                     "url": "https://github.com/browser-use/browser-use",                      "icon": "🌐", "iconType": "emoji", "notes": "Let LLMs control a real browser. Claude/GPT-4 can fill forms, click buttons, scrape dynamic pages. The fastest way to build web automation agents.", "tags": ["AI", "Agents", "Automation"] },
+    { "id": "ag-14", "name": "public-apis",                     "url": "https://github.com/public-apis/public-apis",                      "icon": "🔗", "iconType": "emoji", "notes": "500+ free public APIs categorised by type. The first place to look when you want to add real data to an AI app without building a backend.", "tags": ["Dev", "APIs", "Reference"] }
+  ],
+  "notes": [
+    {
+      "id": "ag-note-1",
+      "title": "Reading order: understand LLMs from first principles",
+      "noteType": "note",
+      "content": "If you want to truly understand how LLMs work\n\nDon't start with papers. Start with code.\n\nStep 1 — The mechanism (1 week)\n→ Read karpathy/nanoGPT end to end. Every line. Run it.\n→ Watch Karpathy's Zero to Hero series alongside it.\n→ Goal: you can explain attention, softmax, and backprop in plain English.\n\nStep 2 — The hardware reality (3 days)\n→ Read karpathy/llm.c README + the training loop.\n→ Goal: you understand what FLOPS, memory bandwidth, and quantization mean in practice.\n\nStep 3 — The ecosystem (ongoing)\n→ huggingface/transformers — skim the model implementations, not the training code\n→ ggerganov/llama.cpp — understand quantization formats (GGUF, Q4_K_M etc.)\n\nStep 4 — Building with it\n→ anthropics/anthropic-cookbook for Claude\n→ BerriAI/litellm for provider-agnostic production code\n→ huggingface/smolagents to understand agents before using heavier frameworks\n\nThe papers worth reading (after the code)\n• Attention Is All You Need (Vaswani et al., 2017) — the transformer paper\n• Constitutional AI (Anthropic, 2022) — why Claude behaves the way it does\n• Scaling Laws (Kaplan et al., 2020) — why bigger isn't always better"
+    },
+    {
+      "id": "ag-note-2",
+      "title": "How to learn from GitHub repos (most people do this wrong)",
+      "noteType": "note",
+      "content": "Getting signal from repos, not just stars\n\nStars ≠ quality\nA 50k-star repo from 2022 may be abandoned. A 2k-star repo from last month may be the best current solution. Always check: last commit date, open vs closed issue ratio, and whether maintainers respond.\n\nHow to read a codebase you don't own\n1. Read the README fully — not skimming, fully.\n2. Find the entry point (usually main.py, index.ts, app.py).\n3. Follow one complete request/task from input to output. Ignore everything else on the first pass.\n4. Read the tests — they show you intended behaviour, not documented behaviour.\n5. Read the Issues tab. Closed issues show you what problems existed; open ones show you what's broken now.\n\nUsing Claude to navigate a repo\nPaste the README + a key file and ask:\nWhat is the core data flow in this codebase? What are the 3 most important files to understand the architecture?"
+    },
+    {
+      "id": "ag-note-3",
+      "title": "AI Prompt: Understand any repo",
+      "noteType": "ai-prompt",
+      "content": "I want to understand this GitHub repository. I'll paste the README and a key source file. Give me: (1) a one-paragraph plain-English explanation of what this project does and who it's for, (2) the core architecture in 3–5 bullet points — what are the main components and how do they connect, (3) any non-obvious design decisions or trade-offs the authors made, (4) the 3 files I should read next to go deeper.\n\n[paste README.md]\n\n[paste main source file]"
+    }
+  ]
+}

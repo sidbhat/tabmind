@@ -1,0 +1,43 @@
+{
+  "id": "pack-ai-builder",
+  "name": "AI Builder Stack",
+  "description": "Ship AI-powered products — not just use AI tools. The stack for builders going from idea to production.",
+  "icon": "🛠",
+  "color": "#7C3AED",
+  "version": "1.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    { "id": "ib-1",  "name": "Vercel",                  "url": "https://vercel.com/dashboard",          "icon": "▲", "iconType": "emoji", "notes": "Deploy Next.js apps in seconds. Free tier handles serious traffic. The AI SDK (sdk.vercel.ai) is the fastest way to stream Claude/GPT responses in a web app.", "tags": ["Build", "Deploy"] },
+    { "id": "ib-2",  "name": "Vercel AI SDK Docs",      "url": "https://sdk.vercel.ai/docs",            "icon": "⚡", "iconType": "emoji", "notes": "Provider-agnostic React hooks for streaming AI responses, tool calling, and multi-step agents. Supports Claude, GPT, Gemini. Saves days of boilerplate.", "tags": ["Build", "AI", "Dev"] },
+    { "id": "ib-3",  "name": "Supabase",                "url": "https://app.supabase.com",              "icon": "🟢", "iconType": "emoji", "notes": "Postgres + Auth + pgvector for semantic search. The pgvector extension turns your database into a vector store — no separate Pinecone/Qdrant needed for most apps.", "tags": ["Build", "Database"] },
+    { "id": "ib-4",  "name": "Cloudflare Workers",      "url": "https://workers.cloudflare.com",        "icon": "🟡", "iconType": "emoji", "notes": "Run AI inference at the edge in 300 locations. Workers AI has Llama/Mistral built in. Use it for low-latency classification and routing before hitting a paid model.", "tags": ["Build", "Edge", "AI"] },
+    { "id": "ib-5",  "name": "Resend",                  "url": "https://resend.com",                    "icon": "📧", "iconType": "emoji", "notes": "Email API built for developers. Clean SDK, React Email templates, and webhooks. The only email service with a good developer experience.", "tags": ["Build", "Email"] },
+    { "id": "ib-6",  "name": "Stripe Dashboard",        "url": "https://dashboard.stripe.com",          "icon": "💳", "iconType": "emoji", "notes": "Subscriptions, usage-based billing, metered APIs. Use the Billing Portal to handle plan changes without writing code.", "tags": ["Build", "Payments"] },
+    { "id": "ib-7",  "name": "Lemon Squeezy",           "url": "https://www.lemonsqueezy.com",          "icon": "🍋", "iconType": "emoji", "notes": "Stripe alternative that handles EU VAT automatically. Better for solo founders selling globally. Simpler pricing, built-in affiliate system.", "tags": ["Build", "Payments"] },
+    { "id": "ib-8",  "name": "Plausible Analytics",     "url": "https://plausible.io",                  "icon": "📊", "iconType": "emoji", "notes": "Privacy-first analytics. No cookies, GDPR-compliant, one script tag. The pageview + custom events is all you need for early-stage products.", "tags": ["Build", "Analytics"] },
+    { "id": "ib-9",  "name": "Dub.co",                  "url": "https://dub.co",                        "icon": "🔗", "iconType": "emoji", "notes": "Open-source link shortener with click analytics and UTM builder. Use for launch tracking, affiliate links, and campaign measurement.", "tags": ["Build", "Analytics"] },
+    { "id": "ib-10", "name": "Linear",                  "url": "https://linear.app",                    "icon": "🔺", "iconType": "emoji", "notes": "Issue tracker with keyboard-first design. Cycles = sprints, Projects = epics. The only PM tool that doesn't slow you down when you're moving fast.", "tags": ["Build", "PM"] },
+    { "id": "ib-11", "name": "Loops",                   "url": "https://loops.so",                      "icon": "🔄", "iconType": "emoji", "notes": "Email marketing designed for SaaS. Event-triggered sequences, transactional emails, and broadcast — all from one dashboard without Mailchimp complexity.", "tags": ["Build", "Email"] },
+    { "id": "ib-12", "name": "Product Hunt",            "url": "https://www.producthunt.com",           "icon": "🐱", "iconType": "emoji", "notes": "Launch here for day-1 traction. Schedule your launch at 12:01am PT Tuesday–Thursday. Prepare 5 genuine upvoters. Comment on every question within 30 min.", "tags": ["Build", "Launch"] }
+  ],
+  "notes": [
+    {
+      "id": "ib-note-1",
+      "title": "The modern AI app stack (2026)",
+      "noteType": "note",
+      "content": "Ship an AI app in a weekend\n\nMinimal viable stack\n• Framework: Next.js (App Router) on Vercel\n• AI: Vercel AI SDK → Claude Sonnet 4.6 via Anthropic API\n• Database + auth: Supabase (Postgres + GoTrue)\n• Vector search: pgvector extension in Supabase (free, no Pinecone)\n• Payments: Stripe Billing Portal (let users manage their own plans)\n• Email: Resend + React Email templates\n• Analytics: Plausible (one script tag, done)\n\nWhen to add what\n• RAG: add pgvector from day one if you're searching documents\n• Caching: add Redis (Upstash) when your Claude costs start hurting\n• Background jobs: add Inngest when you need retries and queueing\n• Monitoring: add Sentry + Langfuse when you go to production\n\nCost structure for a typical AI SaaS\nAt 1000 MAU with moderate usage:\n• Vercel Pro: $20/mo\n• Supabase Pro: $25/mo\n• Claude API (Sonnet): ~$50–200/mo depending on usage\n• Stripe fees: 2.9% + 30¢ per transaction\n• Everything else: free tier"
+    },
+    {
+      "id": "ib-note-2",
+      "title": "AI Prompt: Validate your idea before building",
+      "noteType": "ai-prompt",
+      "content": "I'm considering building [describe your product idea]. Help me validate it before I write a line of code.\n\n1. What is the real problem this solves? State it as a 'job to be done' — what would someone hire this product to do?\n2. Who specifically has this problem most acutely? Give me 2–3 specific personas with names and contexts.\n3. What are they doing today instead? What are the switching costs and objections?\n4. What would make this fail? Name the top 3 reasons products like this don't get traction.\n5. What's the minimum I could build in a weekend to test the core assumption?\n\nBe critical. Do not encourage me if the idea is weak."
+    },
+    {
+      "id": "ib-note-3",
+      "title": "Launch checklist: what actually matters",
+      "noteType": "note",
+      "content": "Before you hit publish\n\nMust have\n[ ] Error monitoring (Sentry — 5 min setup)\n[ ] Analytics on the key action (not just pageviews — the action that means someone got value)\n[ ] Rate limiting on AI endpoints (or you'll get a surprise bill)\n[ ] Auth that works (test sign-up + sign-in on mobile)\n[ ] Stripe webhook handler for failed payments\n[ ] A way to contact you (email in the footer, not just a form)\n\nLaunch sequence\n1. Post on X/Twitter with a GIF/screenshot, not a wall of text\n2. Product Hunt — 12:01am PT, respond to every comment\n3. Hacker News Show HN — Tuesday morning PT, technical audience\n4. Relevant subreddits — be a member first, don't just drop links\n5. Cold DM 10 people who would be perfect users — personal, specific"
+    }
+  ]
+}

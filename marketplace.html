@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TabMind — Chrome Side Panel for Links, Notes &amp; Workspaces</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+  <link rel="apple-touch-icon" href="icons/icon-128.png">
+
+  <!-- Primary SEO -->
+  <meta name="description" content="TabMind is a free Chrome extension that keeps your most important links, notes, and context one click away in the browser side panel. Install curated packs for developers, SAP professionals, designers, and more.">
+  <meta name="keywords" content="Chrome extension, browser side panel, tab manager, link organizer, bookmark manager, workspace organizer, developer tools, SAP extension, Chrome productivity, curated link packs, Chrome new tab, team links">
+  <meta name="author" content="TabMind">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TabMind — Chrome Side Panel for Links, Notes &amp; Workspaces">
+  <meta property="og:description" content="Stop tabbing through bookmarks. TabMind puts your most-used links, notes, and context one click away — organised by workspace. Free Chrome extension with 28 curated packs.">
+  <meta property="og:site_name" content="TabMind">
+  <meta property="og:image" content="https://raw.githubusercontent.com/sidbhat/sap-pro-toolkit/master/icons/icon-128.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="TabMind — Chrome Side Panel for Links, Notes &amp; Workspaces">
+  <meta name="twitter:description" content="Stop tabbing through bookmarks. TabMind puts your most-used links, notes, and context one click away — free Chrome extension with 28 curated packs.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/sidbhat/sap-pro-toolkit/master/icons/icon-128.png">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "TabMind",
+    "operatingSystem": "Chrome",
+    "applicationCategory": "BrowserApplication",
+    "description": "A free Chrome extension that keeps your most important links, notes, and context one click away in the browser side panel. Install curated packs for any role — developers, SAP professionals, designers, and more.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "url": "https://chromewebstore.google.com/detail/ebbghnpjplmnmicemhicjcpcpfjjkcla",
+    "downloadUrl": "https://chromewebstore.google.com/detail/ebbghnpjplmnmicemhicjcpcpfjjkcla",
+    "featureList": ["Browser side panel", "Curated link packs", "Smart workspaces", "Instant search", "Local & private storage", "Notes & context"],
+    "keywords": "Chrome extension, tab manager, side panel, link organizer, bookmark manager, workspace, developer tools, SAP"
+  }
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --primary: #0070F2;
+      --primary-dark: #0054A6;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-tertiary: #94A3B8;
+      --bg: #F8FAFC;
+      --bg-card: #FFFFFF;
+      --border: #E2E8F0;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-hover: 0 4px 12px rgba(0,0,0,0.12), 0 8px 32px rgba(0,0,0,0.06);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ── Header / Hero ── */
+    .site-header {
+      background: linear-gradient(135deg, #0070F2 0%, #0054A6 100%);
+      color: white;
+      padding: 52px 24px 48px;
+      text-align: center;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 24px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text { display: flex; flex-direction: column; text-align: left; }
+    .brand-name { font-size: 22px; font-weight: 700; color: white; letter-spacing: 0.3px; }
+    .brand-tagline { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 0.4px; }
+
+    .hero-title {
+      font-size: clamp(26px, 5vw, 44px);
+      font-weight: 800;
+      line-height: 1.12;
+      margin-bottom: 14px;
+      letter-spacing: -0.6px;
+    }
+
+    .hero-sub {
+      font-size: 16px;
+      color: rgba(255,255,255,0.8);
+      max-width: 560px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .btn-hero {
+      height: 42px;
+      padding: 0 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn-hero:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-hero-primary { background: white; color: var(--primary); border: none; }
+    .btn-hero-ghost { background: transparent; color: white; border: 1.5px solid rgba(255,255,255,0.4); }
+
+    .hero-stats {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 40px;
+      padding: 8px 20px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .hero-stats strong { font-weight: 700; }
+    .hero-sep { opacity: 0.4; }
+
+    /* ── App overview ── */
+    .overview {
+      background: white;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .overview-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 52px 24px;
+    }
+
+    .overview-headline {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .overview-title {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 12px;
+      max-width: 640px;
+    }
+
+    .overview-desc {
+      font-size: 15px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      line-height: 1.65;
+      margin-bottom: 40px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .feature-icon {
+      font-size: 22px;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .feature-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .feature-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* ── How to install callout ── */
+    .how-to {
+      background: #EFF6FF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      margin: 40px 0 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .how-to-icon {
+      font-size: 22px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .how-to-body {}
+
+    .how-to-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .how-to-steps {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      list-style: none;
+    }
+
+    .how-to-steps li { display: flex; align-items: baseline; gap: 6px; }
+    .how-to-steps li::before { content: attr(data-n); font-weight: 700; color: var(--primary); flex-shrink: 0; min-width: 14px; }
+
+    .how-to-steps code {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 12px;
+      font-family: ui-monospace, 'SF Mono', monospace;
+      color: var(--text-primary);
+    }
+
+    kbd {
+      display: inline-block;
+      background: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      border-bottom-width: 2px;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-size: 11px;
+      font-family: ui-monospace, 'SF Mono', monospace;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    /* ── Main ── */
+    .main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 44px 24px 80px;
+    }
+
+    .packs-section-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .packs-section-title {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    #searchInput {
+      width: 100%;
+      height: 40px;
+      padding: 0 12px 0 38px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    #searchInput:focus { border-color: var(--primary); }
+    #searchInput::placeholder { color: var(--text-tertiary); }
+
+    .cat-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .cat-tab {
+      height: 36px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .cat-tab:hover { border-color: var(--primary); color: var(--primary); }
+    .cat-tab.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 600; }
+
+    /* ── Section headers ── */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 36px 0 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .section-count { font-size: 12px; color: var(--text-tertiary); }
+
+    /* ── Pack grid ── */
+    .pack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .pack-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.15s, box-shadow 0.15s, transform 0.1s;
+    }
+
+    .pack-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-1px);
+    }
+
+    .pack-card-top { display: flex; align-items: flex-start; gap: 12px; }
+
+    .pack-icon {
+      font-size: 26px;
+      line-height: 1;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #F1F5F9;
+      border-radius: 8px;
+    }
+
+    .pack-info { flex: 1; min-width: 0; }
+    .pack-name { font-size: 14px; font-weight: 700; color: var(--text-primary); line-height: 1.3; margin-bottom: 4px; }
+    .pack-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+
+    .pack-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pack-tags { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .pack-tag { font-size: 10px; font-weight: 600; color: var(--text-tertiary); background: #F1F5F9; border-radius: 4px; padding: 2px 6px; }
+
+    /* ── Pack preview drawer ── */
+    .pack-preview {
+      display: none;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 8px;
+    }
+
+    .pack-preview.open { display: block; }
+
+    .pack-preview-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pack-preview-item img {
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+
+    .pack-preview-item span {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pack-preview-loading {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      padding: 6px 0;
+      text-align: center;
+    }
+
+    .pack-preview-more {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      padding-top: 4px;
+    }
+
+    .pack-preview-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 6px 0;
+    }
+
+    .note-preview-icon {
+      font-size: 11px;
+      flex-shrink: 0;
+      width: 14px;
+      text-align: center;
+    }
+
+    .pack-preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .copy-url-btn {
+      height: 28px;
+      padding: 0 12px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .copy-url-btn:hover { background: var(--primary-dark); }
+    .copy-url-btn.copied { background: #10B981; }
+
+    .preview-count {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .install-btn { height: 28px; padding: 0 12px; background: var(--bg-card); color: var(--primary); border: 1.5px solid var(--primary); border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.15s, color 0.15s; flex-shrink: 0; }
+    .install-btn:hover { background: var(--primary); color: white; }
+    .install-btn.open { background: var(--primary); color: white; }
+
+    /* ── Empty state ── */
+    #emptyState {
+      display: none;
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-tertiary);
+    }
+    #emptyState .es-icon { font-size: 40px; margin-bottom: 12px; }
+    #emptyState p { font-size: 14px; line-height: 1.6; }
+
+    /* ── Footer ── */
+    .site-footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+    .site-footer p { font-size: 12px; color: var(--text-tertiary); line-height: 1.8; }
+    .site-footer a { color: var(--primary); text-decoration: none; }
+    .site-footer a:hover { text-decoration: underline; }
+
+    /* ── Toast ── */
+    #copyToast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(60px);
+      background: #0F172A;
+      color: white;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 10px 18px;
+      border-radius: 8px;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      opacity: 0;
+      z-index: 100;
+      white-space: nowrap;
+    }
+    #copyToast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    @media (max-width: 600px) {
+      .controls { flex-direction: column; }
+      .pack-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr; }
+      .how-to { flex-direction: column; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<header class="site-header">
+  <a class="brand" href="https://github.com/sidbhat/sap-pro-toolkit">
+    <div class="brand-logo">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="none">
+        <rect x="4" y="4" width="24" height="24" rx="6" fill="rgba(255,255,255,0.25)"/>
+        <path d="M9 12h14M9 16h14M9 20h10" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="brand-text">
+      <span class="brand-name">TabMind</span>
+      <span class="brand-tagline">Your tab OS</span>
+    </div>
+  </a>
+
+  <h1 class="hero-title">Your browser's missing workspace</h1>
+  <p class="hero-sub">TabMind is a Chrome side panel that keeps your most important links, notes, and context one click away — organised by workspace, always at hand.</p>
+
+  <div class="hero-cta">
+    <a class="btn-hero btn-hero-primary" href="https://chromewebstore.google.com/detail/ebbghnpjplmnmicemhicjcpcpfjjkcla" target="_blank" rel="noopener">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/></svg>
+      Get TabMind — Free
+    </a>
+    <a class="btn-hero btn-hero-ghost" href="#packs">Browse Packs ↓</a>
+  </div>
+
+  <div class="hero-stats">
+    <span><strong>28</strong> packs</span>
+    <span class="hero-sep">·</span>
+    <span><strong>5</strong> categories</span>
+    <span class="hero-sep">·</span>
+    <span>Free &amp; on GitHub</span>
+  </div>
+</header>
+
+<!-- ── APP OVERVIEW ── -->
+<section class="overview">
+  <div class="overview-inner">
+    <p class="overview-headline">What is TabMind?</p>
+    <h2 class="overview-title">The workspace layer your browser never had</h2>
+    <p class="overview-desc">TabMind lives in Chrome's side panel. It replaces scattered bookmarks with smart workspaces — role-based collections of links, notes, and context that stay with you across every tab. No new app, no tab switching, just instant access.</p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">📁</span>
+        <div class="feature-name">Smart Workspaces</div>
+        <div class="feature-desc">Organise links and notes by role, project, or domain. Switch between workspaces in one click. Each workspace is its own context.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔍</span>
+        <div class="feature-name">Instant Search</div>
+        <div class="feature-desc">Search across all your links and notes in milliseconds — by name, tag, URL, or content.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📦</span>
+        <div class="feature-name">One-Click Packs</div>
+        <div class="feature-desc">Install curated link collections for any role — developer, AI builder, SAP professional, finance — and have your workspace ready in seconds.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">📝</span>
+        <div class="feature-name">Notes &amp; Context</div>
+        <div class="feature-desc">Attach rich notes to any workspace. Capture decisions, meeting context, and reference material alongside your links.</div>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🔒</span>
+        <div class="feature-name">Local &amp; Private</div>
+        <div class="feature-desc">Everything stored in chrome.storage.local. No account, no server, no tracking. Your links never leave your browser.</div>
+      </div>
+    </div>
+
+    <div class="how-to">
+      <div class="how-to-icon">💡</div>
+      <div class="how-to-body">
+        <div class="how-to-title">How to install a pack</div>
+        <ol class="how-to-steps">
+          <li data-n="1.">Open TabMind: click the <strong>TabMind icon</strong> in your Chrome toolbar. (Not visible? Click the puzzle piece 🧩 → pin TabMind first.)</li>
+          <li data-n="2.">Click the <strong>Packs</strong> button at the bottom of TabMind — browse packs, click one to preview, then click <strong>Import Selected</strong>.</li>
+          <li data-n="3.">Or install from this page: click <strong>Preview</strong> on any pack → <strong>Copy URL</strong> → in TabMind open <strong>⚙ Settings → Import from URL</strong> → paste and import.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PACKS ── -->
+<main class="main" id="packs">
+  <!-- Shared pack banner — shown only when ?pack= URL param is present -->
+  <div id="sharedPackBanner" style="display:none;background:var(--card-bg,#1e2030);border:1.5px solid var(--primary,#0070f2);border-radius:14px;padding:20px 24px;margin-bottom:28px;max-width:680px;">
+    <div style="display:flex;align-items:flex-start;gap:16px;">
+      <div id="sharedPackIcon" style="font-size:36px;line-height:1;flex-shrink:0;">📦</div>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--primary,#0070f2);margin-bottom:4px;">Workspace shared with you</div>
+        <div id="sharedPackName" style="font-size:16px;font-weight:700;color:#fff;margin-bottom:4px;"></div>
+        <div id="sharedPackDesc" style="font-size:12px;color:rgba(255,255,255,0.55);margin-bottom:8px;"></div>
+        <div id="sharedPackCount" style="font-size:12px;color:rgba(255,255,255,0.4);"></div>
+      </div>
+      <a id="sharedPackInstallBtn" href="https://chromewebstore.google.com/detail/ebbghnpjplmnmicemhicjcpcpfjjkcla" target="_blank" rel="noopener"
+        style="flex-shrink:0;background:var(--primary,#0070f2);color:#fff;font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none;white-space:nowrap;">
+        Install TabMind →
+      </a>
+    </div>
+    <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.08);font-size:11px;color:rgba(255,255,255,0.35);">
+      Already have TabMind? Open the extension — this workspace will install automatically.
+    </div>
+  </div>
+
+  <p class="packs-section-label">Pack Marketplace</p>
+  <h2 class="packs-section-title">Curated packs for every role</h2>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input id="searchInput" type="text" placeholder="Search packs…" autocomplete="off">
+    </div>
+    <div class="cat-tabs" id="catTabs">
+      <button class="cat-tab active" data-cat="" data-label="all">All</button>
+      <button class="cat-tab" data-cat="ai-dev" data-label="ai-dev">AI &amp; Dev</button>
+      <button class="cat-tab" data-cat="build" data-label="build">Build &amp; Ship</button>
+      <button class="cat-tab" data-cat="career" data-label="career">Career &amp; Money</button>
+      <button class="cat-tab" data-cat="learn" data-label="learn">Learn &amp; Signal</button>
+      <button class="cat-tab" data-cat="sap" data-label="sap">SAP</button>
+      <button class="cat-tab" data-cat="" data-label="general">General</button>
+    </div>
+  </div>
+
+  <div id="packContainer"></div>
+  <div id="emptyState">
+    <div class="es-icon">🔍</div>
+    <p>No packs match your search.<br>Try a different keyword or browse all categories.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>
+    TabMind is a free Chrome extension for professionals who move fast.<br>
+    <a href="https://github.com/sidbhat/sap-pro-toolkit">GitHub</a> ·
+    <a href="https://github.com/sidbhat/sap-pro-toolkit/issues/new?labels=bug&template=bug_report.yml">🐛 Report a bug</a> ·
+    <a href="https://github.com/sidbhat/sap-pro-toolkit/issues/new?labels=enhancement&title=Feature+Request%3A+">💡 Feature request</a> ·
+    <a href="https://github.com/sidbhat/sap-pro-toolkit/issues/new?labels=pack-request&title=Pack+Request%3A+">📦 Submit a pack idea</a> ·
+    <a href="https://github.com/sidbhat/sap-pro-toolkit/tree/master/resources/packs">Packs on GitHub</a>
+  </p>
+</footer>
+
+<div id="copyToast">URL copied — open TabMind → Settings → Import from a custom URL</div>
+
+<script>
+  const RAW_BASE = 'https://raw.githubusercontent.com/sidbhat/sap-pro-toolkit/master/resources/';
+
+  const PACK_CATALOG = [
+    { file: 'packs/pack-ai-power-user.json',        icon: '🤖', name: 'AI Power User',            desc: 'ChatGPT, Claude, Gemini, Perplexity and every AI tool you need daily.',                                                    category: 'ai-dev', tags: ['AI', 'Tools', 'LLMs'] },
+    { file: 'packs/pack-developer-essentials.json', icon: '💻', name: 'Developer Essentials',      desc: 'GitHub, VS Code, MDN, Stack Overflow, and every dev resource.',                                                            category: 'ai-dev', tags: ['Dev', 'Tools', 'Reference'] },
+    { file: 'packs/pack-ai-builder.json',           icon: '🛠', name: 'AI Builder Stack',          desc: 'Ship AI-powered products — not just use AI tools. The stack for builders going from idea to production.',                 category: 'ai-dev', tags: ['AI', 'Build', 'Startup'] },
+    { file: 'packs/pack-ai-first-devops.json',      icon: '☁️', name: 'AI-First DevOps',           desc: "Infrastructure for teams shipping AI products — observability, edge, secrets, and CI/CD that doesn't get in the way.",   category: 'ai-dev', tags: ['DevOps', 'AI', 'IaC'] },
+    { file: 'packs/pack-claude-skills.json',        icon: '🟣', name: 'Claude Mastery',            desc: 'Go beyond the chat box — Claude Code, MCP servers, prompt patterns, and the Anthropic ecosystem for builders.',          category: 'ai-dev', tags: ['Claude', 'AI', 'Prompts'] },
+    { file: 'packs/pack-ai-github-repos.json',      icon: '⭐', name: 'AI GitHub Repos',           desc: 'The repos that actually teach you how LLMs work — not star lists, a reading order.',                                     category: 'ai-dev', tags: ['GitHub', 'AI', 'Learning'] },
+    { file: 'packs/pack-cloud-devops.json',         icon: '☁️', name: 'Cloud & DevOps',            desc: 'AWS, GCP, Azure, Terraform, Datadog — the modern infrastructure toolkit.',                                              category: 'build',  tags: ['Cloud', 'DevOps', 'IaC'] },
+    { file: 'packs/pack-indie-hacker.json',         icon: '🛠', name: 'Indie Hacker',              desc: 'Launch faster: Stripe, Supabase, Vercel, ProductHunt, and builder tools.',                                              category: 'build',  tags: ['Startup', 'Build', 'SaaS'] },
+    { file: 'packs/pack-productivity-os.json',      icon: '⚡', name: 'Productivity OS',           desc: 'Notion, Linear, Todoist, Zapier — build your second brain.',                                                             category: 'build',  tags: ['Productivity', 'Automation', 'Notes'] },
+    { file: 'packs/pack-ai-career.json',            icon: '💼', name: 'AI-Era Career',             desc: 'Land a role in AI — compensation data, interview prep, hiring signals, and the job boards that actually have AI roles.', category: 'career', tags: ['Jobs', 'AI', 'Interview'] },
+    { file: 'packs/pack-money-os.json',             icon: '💰', name: 'Money OS',                  desc: 'The financial operating system for tech professionals — invest, track, and understand money like an engineer.',          category: 'career', tags: ['Finance', 'Investing', 'Budget'] },
+    { file: 'packs/pack-learning-growth.json',      icon: '📚', name: 'Learning & Growth',         desc: 'Andrej Karpathy, Harvard CS50, MIT OCW, Paul Graham — highest-signal sources, not generic courses.',                   category: 'learn',  tags: ['Learning', 'AI', 'Deep Dives'] },
+    { file: 'packs/pack-signal-intelligence.json',  icon: '📡', name: 'Signal Intelligence',       desc: "The sources that tell you what's actually happening in AI and tech — before it becomes consensus. No noise.",           category: 'learn',  tags: ['News', 'Tech', 'Signal'] },
+    { file: 'packs/pack-marketing-stack.json',      icon: '📣', name: 'Marketing Stack',           desc: 'SEMrush, Ahrefs, HubSpot, Canva — every growth and marketing tool.',                                                    category: 'learn',  tags: ['Marketing', 'SEO', 'Growth'] },
+    { file: 'packs/pack-design-engineering.json',   icon: '🎨', name: 'Design Engineering',        desc: 'For the designer who codes and the engineer who cares about craft — tools for building things that look as good as they work.', category: '', tags: ['Design', 'UI', 'Engineering'] },
+    { file: 'packs/pack-job-search.json',           icon: '💼', name: 'Job Search & Career',       desc: 'LinkedIn, Wellfound, Levels.fyi, LeetCode, Glassdoor — land your next role faster.',                                   category: '', tags: ['Jobs', 'Career', 'Interview Prep'] },
+    { file: 'packs/pack-stay-informed.json',        icon: '📰', name: 'Stay Informed',             desc: 'Hacker News, Stratechery, MIT Tech Review — the best signal-to-noise sources.',                                         category: '', tags: ['News', 'Tech', 'Signal'] },
+    { file: 'packs/pack-github-essential-repos.json', icon: '⭐', name: 'Essential GitHub Repos',  desc: 'system-design-primer, nanoGPT, developer-roadmap — the repos every engineer should have saved.',                       category: '', tags: ['GitHub', 'Dev', 'Learning'] },
+    { file: 'packs/pack-sap-global.json',           icon: '🌐', name: 'Global SAP',                desc: 'Universal SAP shortcuts, support fast-paths, and change request template.',                                             category: 'sap',    tags: ['SAP', 'Starter', 'Universal'] },
+    { file: 'packs/pack-sap-hcm.json',              icon: '👥', name: 'SuccessFactors HCM',        desc: 'SF admin shortcuts, EC↔S/4HANA checklist, and module scope template.',                                                 category: 'sap',    tags: ['SAP', 'HCM', 'HR'] },
+    { file: 'packs/pack-sap-s4hana.json',           icon: '🏭', name: 'S/4HANA Cloud ERP',         desc: 'Fiori Library, Clean Core checklist, API Hub, and FUE license ratios.',                                                category: 'sap',    tags: ['SAP', 'ERP', 'Finance'] },
+    { file: 'packs/pack-sap-btp.json',              icon: '☁️', name: 'SAP BTP',                   desc: 'BTP Cockpit, Integration Suite, CAP/RAP docs, and SAP Build tools.',                                                  category: 'sap',    tags: ['SAP', 'BTP', 'DevOps'] },
+    { file: 'packs/pack-sap-golive.json',           icon: '🚀', name: 'Go-Live Command Center',    desc: 'Go/No-Go checklist, cutover run-book, and hypercare escalation guides.',                                               category: 'sap',    tags: ['SAP', 'Go-Live', 'Project'] },
+    { file: 'packs/pack-sap-support.json',          icon: '🔧', name: 'Support & AMS',             desc: 'SAP for Me, SNOW integration, incident playbooks, and escalation paths.',                                             category: 'sap',    tags: ['SAP', 'Support', 'AMS'] },
+    { file: 'packs/pack-sap-ai.json',               icon: '🤖', name: 'SAP AI & Joule',            desc: 'Joule documentation, AI Foundation, BTP AI services, and adoption resources.',                                        category: 'sap',    tags: ['SAP', 'AI', 'Joule'] },
+    { file: 'packs/pack-sap-executive.json',        icon: '📊', name: 'Executive Dashboard',       desc: 'KPI dashboards, SAP trust center, adoption metrics, and business case templates.',                                    category: 'sap',    tags: ['SAP', 'Executive', 'KPIs'] },
+    { file: 'packs/pack-personal-finance.json',     icon: '💳', name: 'Personal Finance',          desc: 'Budgeting, investing, tax tools, and financial planning resources.',                                                   category: 'career', tags: ['Finance', 'Budget', 'Tax'] },
+    { file: 'packs/pack-designer-toolkit.json',     icon: '✏️', name: 'Designer Toolkit',          desc: 'Figma, Framer, Coolors, Unsplash, Font tools — everything a designer reaches for daily.',                             category: '', tags: ['Design', 'UI', 'Tools'] },
+  ];
+
+  const SECTIONS = [
+    { cat: 'ai-dev', label: 'AI & Dev',       emoji: '🤖' },
+    { cat: 'build',  label: 'Build & Ship',   emoji: '🚀' },
+    { cat: 'career', label: 'Career & Money', emoji: '💼' },
+    { cat: 'learn',  label: 'Learn & Signal', emoji: '📡' },
+    { cat: 'sap',    label: 'SAP Specialist', emoji: '🌐' },
+    { cat: '',       label: 'General',        emoji: '✦'  },
+  ];
+
+  // ── Shared pack via ?pack=BASE64 URL param ────────────────────────────────
+  (function () {
+    const packed = new URLSearchParams(window.location.search).get('pack');
+    if (!packed) return;
+    try {
+      const packData = JSON.parse(decodeURIComponent(escape(atob(packed))));
+      const banner = document.getElementById('sharedPackBanner');
+      if (!banner || !packData.name) return;
+      document.getElementById('sharedPackIcon').textContent = packData.icon || '📦';
+      document.getElementById('sharedPackName').textContent = packData.name;
+      document.getElementById('sharedPackDesc').textContent = packData.description || '';
+      const lc = (packData.globalShortcuts || []).length;
+      const nc = (packData.notes || []).length;
+      document.getElementById('sharedPackCount').textContent =
+        `${lc} link${lc !== 1 ? 's' : ''}${nc > 0 ? ` · ${nc} note${nc !== 1 ? 's' : ''}` : ''}`;
+      banner.style.display = 'block';
+    } catch (e) { /* malformed param — silently ignore */ }
+  })();
+
+  let activeCat = 'all';
+  let searchQ = '';
+
+  const container = document.getElementById('packContainer');
+  const emptyState = document.getElementById('emptyState');
+  const toast = document.getElementById('copyToast');
+
+  function matchesCat(pack) {
+    if (activeCat === 'all') return true;
+    if (activeCat === 'general') return pack.category === '';
+    return pack.category === activeCat;
+  }
+
+  function render() {
+    const q = searchQ.toLowerCase();
+    const visible = PACK_CATALOG.filter(p =>
+      matchesCat(p) &&
+      (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tags.some(t => t.toLowerCase().includes(q)))
+    );
+
+    if (!visible.length) {
+      container.innerHTML = '';
+      emptyState.style.display = 'block';
+      return;
+    }
+    emptyState.style.display = 'none';
+
+    let html = '';
+    for (const sec of SECTIONS) {
+      const items = visible.filter(p => p.category === sec.cat);
+      if (!items.length) continue;
+      html += `
+        <div class="section-header">
+          <span class="section-title">${sec.emoji} ${sec.label}</span>
+          <span class="section-count">${items.length} pack${items.length !== 1 ? 's' : ''}</span>
+        </div>
+        <div class="pack-grid">
+          ${items.map(p => `
+            <div class="pack-card" data-file="${RAW_BASE + p.file}">
+              <div class="pack-card-top">
+                <div class="pack-icon">${p.icon}</div>
+                <div class="pack-info">
+                  <div class="pack-name">${p.name}</div>
+                  <div class="pack-desc">${p.desc}</div>
+                </div>
+              </div>
+              <div class="pack-footer">
+                <div class="pack-tags">${p.tags.map(t => `<span class="pack-tag">${t}</span>`).join('')}</div>
+                <button class="install-btn" title="Preview links in this pack">Preview</button>
+              </div>
+              <div class="pack-preview"></div>
+            </div>`).join('')}
+        </div>`;
+    }
+    container.innerHTML = html;
+
+    container.querySelectorAll('.install-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const card = btn.closest('.pack-card');
+        const previewEl = card.querySelector('.pack-preview');
+        const url = card.dataset.file;
+
+        if (previewEl.classList.contains('open')) {
+          previewEl.classList.remove('open');
+          btn.textContent = 'Preview';
+          btn.classList.remove('open');
+          return;
+        }
+
+        btn.textContent = 'Loading…';
+        btn.disabled = true;
+
+        try {
+          const r = await fetch(url);
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          const data = await r.json();
+          const links = data.shortcuts || data.links || data.globalShortcuts || [];
+          const notes = data.notes || [];
+          const total = links.length + notes.length;
+
+          const escH = s => s ? String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
+          const SHOW_LINKS = 8;
+
+          let html = '';
+          if (links.length) {
+            links.slice(0, SHOW_LINKS).forEach(l => {
+              const domain = (() => { try { return new URL(l.url||'').hostname; } catch { return ''; } })();
+              const fav = domain ? `<img src="https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=16" onerror="this.style.display='none'">` : '';
+              html += `<div class="pack-preview-item">${fav}<span>${escH(l.name || l.url)}</span></div>`;
+            });
+            if (links.length > SHOW_LINKS) {
+              html += `<div class="pack-preview-more">+ ${links.length - SHOW_LINKS} more links</div>`;
+            }
+          }
+
+          html += `
+            <div class="pack-preview-footer">
+              <span class="preview-count">${total} item${total !== 1 ? 's' : ''}</span>
+              <button class="copy-url-btn" data-url="${url}">Copy URL to install</button>
+            </div>`;
+
+          previewEl.innerHTML = html;
+          previewEl.classList.add('open');
+          btn.textContent = 'Close ✕';
+          btn.classList.add('open');
+
+          previewEl.querySelector('.copy-url-btn')?.addEventListener('click', function() {
+            navigator.clipboard.writeText(this.dataset.url).then(() => {
+              this.textContent = '✓ URL Copied!';
+              this.classList.add('copied');
+              toast.classList.add('show');
+              setTimeout(() => toast.classList.remove('show'), 4000);
+              setTimeout(() => { this.textContent = 'Copy URL to install'; this.classList.remove('copied'); }, 2500);
+            });
+          });
+        } catch (err) {
+          previewEl.innerHTML = `<div class="pack-preview-loading">Failed to load: ${err.message}</div>`;
+          previewEl.classList.add('open');
+          btn.textContent = 'Preview';
+          btn.classList.remove('open');
+        }
+
+        btn.disabled = false;
+      });
+    });
+  }
+
+  document.querySelectorAll('.cat-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      activeCat = tab.dataset.label;
+      render();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQ = e.target.value.trim();
+    render();
+  });
+
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "id": "pack-claude-skills",
+  "name": "Claude Mastery",
+  "description": "Go beyond the chat box — Claude Code, MCP servers, prompt patterns, and the Anthropic ecosystem for builders.",
+  "icon": "🟣",
+  "color": "#7C3AED",
+  "version": "1.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    { "id": "cl-1",  "name": "Claude.ai",                      "url": "https://claude.ai",                                                        "icon": "🟣", "iconType": "emoji", "notes": "The main Claude interface. Projects keep context across conversations — use them.", "tags": ["Claude", "Chat"] },
+    { "id": "cl-2",  "name": "Claude Code Docs",               "url": "https://docs.anthropic.com/en/docs/claude-code/overview",                   "icon": "⌨️", "iconType": "emoji", "notes": "Claude Code is Claude in your terminal. Reads your codebase, edits files, runs commands. The docs cover hooks, slash commands, MCP setup, and settings.", "tags": ["Claude", "Dev"] },
+    { "id": "cl-3",  "name": "Anthropic Console",              "url": "https://console.anthropic.com",                                            "icon": "🟠", "iconType": "emoji", "notes": "API keys, usage metrics, billing. The Workbench is the best place to test prompts before writing code.", "tags": ["Claude", "API"] },
+    { "id": "cl-4",  "name": "Anthropic API Docs",             "url": "https://docs.anthropic.com/en/api/getting-started",                        "icon": "📖", "iconType": "emoji", "notes": "Full API reference. Key sections: Messages, Tool Use, Extended Thinking, Prompt Caching, Batch API. Caching alone can cut costs 80%.", "tags": ["Claude", "API"] },
+    { "id": "cl-5",  "name": "Model Comparison",               "url": "https://docs.anthropic.com/en/docs/about-claude/models/overview",          "icon": "⚖️", "iconType": "emoji", "notes": "Opus 4.7 for complex reasoning and agentic tasks. Sonnet 4.6 for the best speed/quality/cost balance. Haiku 4.5 for high-volume simple tasks at 10–20x lower cost.", "tags": ["Claude", "Models"] },
+    { "id": "cl-6",  "name": "Prompt Library",                 "url": "https://docs.anthropic.com/en/resources/prompt-library/library",           "icon": "📚", "iconType": "emoji", "notes": "Anthropic's official prompt library. Good starting points for coding, analysis, and writing tasks.", "tags": ["Claude", "Prompts"] },
+    { "id": "cl-7",  "name": "Extended Thinking Docs",         "url": "https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking",   "icon": "🧠", "iconType": "emoji", "notes": "Extended thinking gives Claude an internal scratchpad before answering. Use it for hard reasoning, math, multi-step analysis. Budget tokens carefully — 1024 is usually enough.", "tags": ["Claude", "Features"] },
+    { "id": "cl-8",  "name": "Tool Use / Function Calling",    "url": "https://docs.anthropic.com/en/docs/build-with-claude/tool-use/overview",   "icon": "🔧", "iconType": "emoji", "notes": "How Claude calls functions and uses tools. Start with a single tool, test edge cases, then add more. The tool_choice parameter forces specific tool use when needed.", "tags": ["Claude", "API"] },
+    { "id": "cl-9",  "name": "MCP Introduction",               "url": "https://docs.anthropic.com/en/docs/mcp",                                   "icon": "🔌", "iconType": "emoji", "notes": "Model Context Protocol — the standard for giving Claude access to external tools, files, and data sources. Think USB-C but for AI tool connections.", "tags": ["Claude", "MCP"] },
+    { "id": "cl-10", "name": "MCP Server Registry",            "url": "https://github.com/modelcontextprotocol/servers",                          "icon": "📦", "iconType": "emoji", "notes": "Official list of MCP servers. Most useful: filesystem (read/write files), fetch (browse URLs), GitHub (repo actions), memory (persistent context), Brave search.", "tags": ["Claude", "MCP"] },
+    { "id": "cl-11", "name": "Anthropic Cookbook (GitHub)",    "url": "https://github.com/anthropics/anthropic-cookbook",                         "icon": "🍳", "iconType": "emoji", "notes": "Working code examples for every major Claude feature. If you're building something, search here first before writing from scratch.", "tags": ["Claude", "Dev"] },
+    { "id": "cl-12", "name": "Claude Code Hooks Docs",         "url": "https://docs.anthropic.com/en/docs/claude-code/hooks",                     "icon": "🪝", "iconType": "emoji", "notes": "Hooks let you run shell scripts automatically before/after Claude tool calls. Use them for auto-formatting, running tests after edits, or blocking risky commands.", "tags": ["Claude", "Dev"] },
+    { "id": "cl-13", "name": "Anthropic Research Blog",        "url": "https://www.anthropic.com/research",                                       "icon": "🔬", "iconType": "emoji", "notes": "Primary source for Constitutional AI, interpretability, and safety research. Read the alignment papers to understand the design choices behind Claude's behaviour.", "tags": ["Claude", "Research"] },
+    { "id": "cl-14", "name": "Claude in Slack / Operator Docs","url": "https://docs.anthropic.com/en/docs/build-with-claude/claude-in-slack",    "icon": "💬", "iconType": "emoji", "notes": "How to deploy Claude as an operator in production. Covers system prompt design, rate limits, and safety layers.", "tags": ["Claude", "Deploy"] }
+  ],
+  "notes": [
+    {
+      "id": "cl-note-1",
+      "title": "Model selection: when to use which",
+      "noteType": "note",
+      "content": "Claude model cheatsheet\n\nClaude Opus 4.7 — Use for:\n• Complex multi-step agentic workflows\n• Hard reasoning: law, finance, architecture decisions\n• Tasks where quality matters more than cost or speed\n• Extended thinking mode (budget 4k+ tokens)\n\nClaude Sonnet 4.6 — Use for:\n• 90% of real production workloads\n• Coding, analysis, summarisation, RAG\n• Best speed/quality/cost ratio in the family\n• The default choice unless you have a specific reason otherwise\n\nClaude Haiku 4.5 — Use for:\n• Classification, routing, extraction at scale\n• Real-time UI responses where latency matters\n• High-volume pipelines where cost must be minimal\n• Simple Q&A with short context\n\nCost reality check\n• Prompt caching can reduce costs by 50–80% on repeated context\n• Batch API gives 50% discount for non-real-time workloads\n• A Haiku call costs roughly 1/20th of an Opus call — profile before you over-engineer"
+    },
+    {
+      "id": "cl-note-2",
+      "title": "Prompt patterns that actually work",
+      "noteType": "note",
+      "content": "The patterns Claude responds to best\n\n1. XML tags for structure\nWrap distinct inputs in XML — Claude uses them as natural anchors.\n\n2. Role + constraint\nDon't just set a role — add what the role wouldn't do:\nYou are a senior security engineer. Review this code for vulnerabilities. Do not suggest refactoring unrelated to security.\n\n3. Chain-of-thought trigger\nFor hard reasoning, ask for thinking before the answer:\nThink through this step by step before giving your final answer.\nOr use extended thinking via the API for automatic internal reasoning.\n\n4. Output format anchoring\nSpecify format explicitly — Claude will match it:\nRespond in JSON only. Schema: {\"summary\": string, \"risks\": string[], \"recommendation\": string}\n\n5. Anti-sycophancy prompting\nClaude will agree with you if you push — stop it with:\nIf my assumption is wrong, say so directly. Do not agree with me to be polite.\n\n6. Prefill the response\nIn the API, put the start of Claude's answer in the assistant turn to force output format.\nThis gives you exact control over response structure."
+    },
+    {
+      "id": "cl-note-3",
+      "title": "Claude Code: power features most people miss",
+      "noteType": "note",
+      "content": "Claude Code features worth learning\n\nSlash commands\n• /init — generates CLAUDE.md for your project (do this first in every repo)\n• /review — full code review of current branch vs main\n• /compact — compress context when approaching limits\n• /memory — view and edit persistent memory across sessions\n\nHooks (the most underused feature)\nHooks are shell commands that run before/after every tool call. Examples:\n• PostToolUse (Write/Edit): run prettier --write to auto-format after every file edit\n• PostToolUse (Bash): run your test suite after every shell command\n• PreToolUse (Bash): block rm -rf and git push --force before they execute\n\nConfig lives in .claude/settings.json.\n\nMemory files\nClaude reads ~/.claude/CLAUDE.md (global) and .claude/CLAUDE.md (project). Put your coding standards, preferred libraries, and architectural constraints here. Claude follows them without you repeating yourself.\n\nWorktrees\nUse /worktree to have Claude work in an isolated git branch. It can't accidentally break your main branch.\n\nParallel agents\nClaude Code can spawn sub-agents for independent tasks. Tell it: Do these three things in parallel — it will coordinate automatically."
+    },
+    {
+      "id": "cl-note-4",
+      "title": "MCP setup in 5 minutes",
+      "noteType": "note",
+      "content": "Setting up MCP servers\n\nMCP servers extend Claude with real-world capabilities. Configure them in Claude Code's settings or Claude Desktop's config.\n\nThe 5 most useful MCP servers\n\n1. filesystem — lets Claude read/write your local files\nnpx @modelcontextprotocol/server-filesystem /path/to/allowed/dir\n\n2. fetch — lets Claude browse URLs and read web content\nnpx @modelcontextprotocol/server-fetch\n\n3. github — create issues, PRs, read repos without leaving the terminal\nnpx @modelcontextprotocol/server-github (needs GITHUB_TOKEN)\n\n4. memory — persistent knowledge graph across sessions\nnpx @modelcontextprotocol/server-memory\n\n5. brave-search — real web search with cited results\nnpx @modelcontextprotocol/server-brave-search (needs Brave API key)\n\nConfig example (claude_desktop_config.json)\n{\"mcpServers\": {\"filesystem\": {\"command\": \"npx\", \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/Users/you/projects\"]}}}"
+    },
+    {
+      "id": "cl-note-5",
+      "title": "AI Prompt: Deep code review",
+      "noteType": "ai-prompt",
+      "content": "You are a senior software engineer doing a pull request review. I will give you code changes. Review for: (1) correctness and edge cases, (2) security vulnerabilities — focus on OWASP Top 10, (3) performance issues that will matter at scale, (4) readability and maintainability. Format your response as: MUST FIX, SHOULD FIX, and SUGGESTIONS. Be direct — do not praise code to soften feedback.\n\n[paste diff or code here]"
+    },
+    {
+      "id": "cl-note-6",
+      "title": "AI Prompt: Explain any codebase",
+      "noteType": "ai-prompt",
+      "content": "I'm new to this codebase. I'll paste the README and some key files. Give me: (1) a one-paragraph mental model of what this system does and how it's structured, (2) the 3–5 files I should read first to understand the core logic, (3) any non-obvious architectural decisions I should know about before touching the code.\n\n[paste README]\n\n[paste 1-2 core files]"
+    }
+  ]
+}

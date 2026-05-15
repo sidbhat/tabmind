@@ -1,0 +1,22 @@
+{
+  "id": "pack-productivity-os",
+  "name": "Productivity OS",
+  "description": "Notion, Linear, Todoist, Zapier — build your second brain.",
+  "icon": "⚡",
+  "color": "#F59E0B",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "po-1",  "name": "Notion",             "url": "https://notion.so",                    "icon": "📝", "iconType": "emoji", "notes": "Your all-in-one workspace — docs, tasks, databases.", "tags": ["Productivity", "Docs"] },
+    { "id": "po-2",  "name": "Linear",             "url": "https://linear.app",                   "icon": "🔺", "iconType": "emoji", "notes": "Best issue tracker for moving fast.", "tags": ["Productivity", "PM"] },
+    { "id": "po-3",  "name": "Todoist",            "url": "https://todoist.com",                  "icon": "✅", "iconType": "emoji", "notes": "Task manager. Simple, cross-platform, reliable.", "tags": ["Productivity", "Tasks"] },
+    { "id": "po-4",  "name": "Zapier",             "url": "https://zapier.com",                   "icon": "⚡", "iconType": "emoji", "notes": "Automate workflows between 6000+ apps.", "tags": ["Productivity", "Automation"] },
+    { "id": "po-5",  "name": "Obsidian",           "url": "https://obsidian.md",                  "icon": "🔮", "iconType": "emoji", "notes": "Local-first notes with graph linking. Your second brain.", "tags": ["Productivity", "Notes"] },
+    { "id": "po-6",  "name": "Calendly",           "url": "https://calendly.com",                 "icon": "📅", "iconType": "emoji", "notes": "Scheduling without the back-and-forth.", "tags": ["Productivity", "Calendar"] },
+    { "id": "po-7",  "name": "Loom",               "url": "https://loom.com",                     "icon": "🎬", "iconType": "emoji", "notes": "Record and share screen + camera instantly.", "tags": ["Productivity", "Communication"] },
+    { "id": "po-8",  "name": "Readwise",           "url": "https://readwise.io",                  "icon": "📚", "iconType": "emoji", "notes": "Surface your best highlights daily. Connects Kindle/Pocket.", "tags": ["Productivity", "Reading"] },
+    { "id": "po-9",  "name": "Make (Integromat)",  "url": "https://make.com",                     "icon": "🔧", "iconType": "emoji", "notes": "Visual automation. More powerful than Zapier for complex flows.", "tags": ["Productivity", "Automation"] },
+    { "id": "po-10", "name": "Whimsical",          "url": "https://whimsical.com",                "icon": "🌸", "iconType": "emoji", "notes": "Wireframes, flowcharts, and mind maps. Fast and clean.", "tags": ["Productivity", "Diagramming"] }
+  ],
+  "notes": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "pack-marketing-stack",
+  "name": "Marketing Stack",
+  "description": "SEMrush, Ahrefs, HubSpot, Canva — every growth and marketing tool.",
+  "icon": "📣",
+  "color": "#EF4444",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "mk-1",  "name": "Ahrefs",             "url": "https://app.ahrefs.com",               "icon": "🔍", "iconType": "emoji", "notes": "SEO — backlinks, keywords, competitor analysis.", "tags": ["Marketing", "SEO"] },
+    { "id": "mk-2",  "name": "SEMrush",            "url": "https://www.semrush.com",              "icon": "📈", "iconType": "emoji", "notes": "All-in-one marketing platform. SEO + PPC + Content.", "tags": ["Marketing", "SEO"] },
+    { "id": "mk-3",  "name": "Google Analytics",   "url": "https://analytics.google.com",         "icon": "📊", "iconType": "emoji", "notes": "GA4 traffic, conversion, and audience analytics.", "tags": ["Marketing", "Analytics"] },
+    { "id": "mk-4",  "name": "Canva",              "url": "https://www.canva.com",                "icon": "🎨", "iconType": "emoji", "notes": "Quick social graphics, decks, and marketing assets.", "tags": ["Marketing", "Design"] },
+    { "id": "mk-5",  "name": "HubSpot",            "url": "https://app.hubspot.com",              "icon": "🟠", "iconType": "emoji", "notes": "CRM, email marketing, and landing pages.", "tags": ["Marketing", "CRM"] },
+    { "id": "mk-6",  "name": "Mailchimp",          "url": "https://mailchimp.com",                "icon": "🐒", "iconType": "emoji", "notes": "Email marketing. Free up to 500 contacts.", "tags": ["Marketing", "Email"] },
+    { "id": "mk-7",  "name": "Buffer",             "url": "https://buffer.com",                   "icon": "📅", "iconType": "emoji", "notes": "Schedule and analyze social media posts.", "tags": ["Marketing", "Social"] },
+    { "id": "mk-8",  "name": "Google Search Console","url": "https://search.google.com/search-console","icon": "🔎", "iconType": "emoji", "notes": "Track search performance, indexing, and core web vitals.", "tags": ["Marketing", "SEO"] },
+    { "id": "mk-9",  "name": "Hotjar",             "url": "https://www.hotjar.com",               "icon": "🔥", "iconType": "emoji", "notes": "Heatmaps and session recordings. See how users behave.", "tags": ["Marketing", "UX"] },
+    { "id": "mk-10", "name": "Copy.ai",            "url": "https://www.copy.ai",                  "icon": "✍️", "iconType": "emoji", "notes": "AI copywriting for ads, emails, and landing pages.", "tags": ["Marketing", "AI"] }
+  ],
+  "notes": []
+}

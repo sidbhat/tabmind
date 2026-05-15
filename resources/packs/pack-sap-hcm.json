@@ -1,0 +1,151 @@
+{
+  "id": "pack-sap-hcm",
+  "name": "SuccessFactors HCM",
+  "description": "SF admin shortcuts, EC↔S/4HANA checklist, and module scope template.",
+  "icon": "👥",
+  "color": "#0058A3",
+  "version": "1.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    {
+      "id": "sf-pub-1",
+      "name": "SuccessFactors HCM Suite",
+      "url": "https://www.sap.com/products/hcm.html",
+      "icon": "👥",
+      "iconType": "emoji",
+      "notes": "SAP SuccessFactors product overview and documentation hub.",
+      "tags": [
+        "SAP",
+        "HCM"
+      ]
+    },
+    {
+      "id": "sf-pub-2",
+      "name": "SF Help Portal",
+      "url": "https://help.sap.com/docs/SAP_SUCCESSFACTORS_HCM",
+      "icon": "📖",
+      "iconType": "emoji",
+      "notes": "Official SuccessFactors documentation. Start here for any configuration question.",
+      "tags": [
+        "SAP",
+        "Docs"
+      ]
+    },
+    {
+      "id": "sf-pub-3",
+      "name": "SAP for Me",
+      "url": "https://me.sap.com",
+      "icon": "🔑",
+      "iconType": "emoji",
+      "notes": "Support tickets, SAP Notes search, system status, and license management.",
+      "tags": [
+        "SAP",
+        "Support"
+      ]
+    },
+    {
+      "id": "sf-pub-4",
+      "name": "SAP Community — HCM",
+      "url": "https://community.sap.com/topics/successfactors",
+      "icon": "💬",
+      "iconType": "emoji",
+      "notes": "Ask questions, find answers, connect with other SF admins.",
+      "tags": [
+        "SAP",
+        "Community"
+      ]
+    },
+    {
+      "id": "sf-pub-5",
+      "name": "SuccessFactors What's New Viewer",
+      "url": "https://help.sap.com/whats-new/cf0cb2cb149647329b5d02aa96303f56",
+      "icon": "🆕",
+      "iconType": "emoji",
+      "notes": "Every release's new features by module. Check before each quarterly update.",
+      "tags": [
+        "SAP",
+        "Releases"
+      ]
+    },
+    {
+      "id": "sf-pub-6",
+      "name": "SAP Road Map Explorer",
+      "url": "https://roadmaps.sap.com/board?range=CURRENT-LAST&sap-outbound-id=",
+      "icon": "🗺️",
+      "iconType": "emoji",
+      "notes": "Planned features and timeline for all SAP products including SuccessFactors.",
+      "tags": [
+        "SAP",
+        "Roadmap"
+      ]
+    },
+    {
+      "id": "sf-pub-7",
+      "name": "Provisioning Login",
+      "url": "https://hcm.sap.com/irj/servlet/prt/portal/prtroot/com.sap.pct.hcm.providermgmt.ProvisioningApp",
+      "icon": "⚙️",
+      "iconType": "emoji",
+      "notes": "SF Provisioning for system-level admin configuration.",
+      "tags": [
+        "SAP",
+        "Admin"
+      ]
+    },
+    {
+      "id": "sf-pub-8",
+      "name": "EC↔S/4HANA Integration Guide",
+      "url": "https://help.sap.com/docs/SAP_S4HANA_CLOUD/cb908f879ea545a8949f10fb82b69e07",
+      "icon": "🔗",
+      "iconType": "emoji",
+      "notes": "Employee Central to S/4HANA replication configuration reference.",
+      "tags": [
+        "SAP",
+        "Integration"
+      ]
+    },
+    {
+      "id": "sf-pub-9",
+      "name": "SF API Reference",
+      "url": "https://api.sap.com/package/SAPSuccessFactors/rest",
+      "icon": "🔌",
+      "iconType": "emoji",
+      "notes": "OData and REST APIs for SuccessFactors. Try them in the sandbox.",
+      "tags": [
+        "SAP",
+        "API"
+      ]
+    },
+    {
+      "id": "sf-pub-10",
+      "name": "Learning Hub (free tier)",
+      "url": "https://learninghub.sap.com",
+      "icon": "🎓",
+      "iconType": "emoji",
+      "notes": "Free SAP learning content. SuccessFactors certification paths available.",
+      "tags": [
+        "SAP",
+        "Learning"
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "sf-pub-note-1",
+      "title": "SF Module Scope Template",
+      "noteType": "note",
+      "content": "## Modules in Scope\n\n| Module | Status | Go-Live |\n|--------|--------|--------|\n| Employee Central | ✅ Live | - |\n| Recruiting | 🔄 In Progress | Q3 2026 |\n| Performance & Goals | 📋 Planned | Q4 2026 |\n| Learning | 📋 Planned | 2027 |\n\n## Key Contacts\n- **Project Lead:** [Name]\n- **SAP CSP:** [Name]\n- **Integration Lead:** [Name]\n\n## Notes\n- Replace this template with your actual project scope"
+    },
+    {
+      "id": "sf-pub-note-2",
+      "title": "EC↔S/4HANA Checklist",
+      "noteType": "note",
+      "content": "## Pre-Integration Checklist\n\n### Data Model\n- [ ] Legal entities mapped to Company Codes\n- [ ] Cost centers synced\n- [ ] Position management enabled in EC\n- [ ] Employee class mapping defined\n\n### Technical\n- [ ] iFlow deployed in BTP Integration Suite\n- [ ] Replication model configured (HRMDInbound)\n- [ ] Error monitoring set up in BTP cockpit\n- [ ] Test with one employee before mass run\n\n### Go-Live\n- [ ] Cutover sequence documented\n- [ ] Rollback plan approved\n- [ ] Hypercare window confirmed with IT"
+    },
+    {
+      "id": "sf-pub-note-3",
+      "title": "Finding SAP Notes for SuccessFactors",
+      "noteType": "note",
+      "content": "## How to find the right SAP Note\n\nSuccessFactors notes are found in **SAP for Me** (me.sap.com), not in the old SAP Service Marketplace.\n\n### Search by component:\n- **Recruiting:** HCM-SFA-RCM\n- **Performance & Goals:** HCM-SFA-PM\n- **Employee Central:** HCM-SF-EC\n- **Learning:** HCM-SFA-LRN\n- **Compensation:** HCM-SFA-CMP\n- **Succession:** HCM-SFA-SUC\n\n### Tips\n- Filter by 'SAP Note' type (not KBAs)\n- Sort by 'Modified Date' for recent fixes\n- Check 'Validity' — some notes are version-specific"
+    }
+  ]
+}

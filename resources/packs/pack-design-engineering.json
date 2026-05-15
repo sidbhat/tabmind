@@ -1,0 +1,37 @@
+{
+  "id": "pack-design-engineering",
+  "name": "Design Engineering",
+  "description": "For the designer who codes and the engineer who cares about craft — the tools for building things that look as good as they work.",
+  "icon": "🎨",
+  "color": "#EC4899",
+  "version": "2.0",
+  "lastUpdated": "2026-05-05",
+  "globalShortcuts": [
+    { "id": "de-1",  "name": "Figma",                   "url": "https://figma.com",                            "icon": "🎨", "iconType": "emoji", "notes": "The standard. Use Auto Layout everywhere — it's the difference between a design that breaks in handoff and one that translates to CSS naturally. Components > frames for anything reusable.", "tags": ["Design", "UI"] },
+    { "id": "de-2",  "name": "Mobbin",                  "url": "https://mobbin.com",                           "icon": "📱", "iconType": "emoji", "notes": "50k+ real app screens from top products, searchable by pattern (onboarding, empty states, modals). The best UX reference because it's production UI, not Dribbble shots.", "tags": ["Design", "UX", "Reference"] },
+    { "id": "de-3",  "name": "Tailwind CSS Docs",       "url": "https://tailwindcss.com/docs",                 "icon": "💨", "iconType": "emoji", "notes": "The utility-first CSS framework. The docs are searchable and fast. Key sections: responsive design, dark mode, arbitrary values. Use the playground to prototype before building.", "tags": ["Design", "CSS", "Dev"] },
+    { "id": "de-4",  "name": "shadcn/ui",               "url": "https://ui.shadcn.com",                        "icon": "⬛", "iconType": "emoji", "notes": "Accessible, customisable components you copy into your project (not install as a dependency). Built on Radix UI + Tailwind. The fastest way to build professional UIs in React.", "tags": ["Design", "Components", "Dev"] },
+    { "id": "de-5",  "name": "Radix UI",                "url": "https://www.radix-ui.com",                     "icon": "⚪", "iconType": "emoji", "notes": "Unstyled, accessible component primitives. Use directly when shadcn doesn't have what you need. WAI-ARIA compliant out of the box — saves days of accessibility work.", "tags": ["Design", "Components", "Dev"] },
+    { "id": "de-6",  "name": "Framer Motion",           "url": "https://www.framer.com/motion",                "icon": "🎬", "iconType": "emoji", "notes": "Production-grade animations for React. AnimatePresence for mount/unmount, layout animations for list reorders, useInView for scroll-triggered. 10 lines replaces a week of CSS keyframes.", "tags": ["Design", "Animation", "Dev"] },
+    { "id": "de-7",  "name": "Coolors",                 "url": "https://coolors.co",                           "icon": "🌈", "iconType": "emoji", "notes": "Color palette generator. Lock colours you like and regenerate the rest. Use the contrast checker in the same tool before finalising — accessibility is not optional.", "tags": ["Design", "Color"] },
+    { "id": "de-8",  "name": "Fontpair",                "url": "https://www.fontpair.co",                      "icon": "🔤", "iconType": "emoji", "notes": "Curated Google Font pairings that actually work. Better than browsing fonts.google.com blind. The Serif + Sans-Serif pairings are almost always the right call.", "tags": ["Design", "Typography"] },
+    { "id": "de-9",  "name": "Phosphor Icons",          "url": "https://phosphoricons.com",                    "icon": "⭕", "iconType": "emoji", "notes": "7500+ icons in 6 weights (Thin → Bold). More cohesive than mixing icon sets. React and Vue packages. Better for product UIs than Heroicons when you need more expressiveness.", "tags": ["Design", "Icons"] },
+    { "id": "de-10", "name": "Realtime Colors",         "url": "https://www.realtimecolors.com",               "icon": "🎭", "iconType": "emoji", "notes": "Preview your colour palette on a real UI before building. Input brand colours, see them on buttons, text, backgrounds immediately. Eliminates the 'it looked great in Figma' problem.", "tags": ["Design", "Color", "Tools"] },
+    { "id": "de-11", "name": "UI Gradients",            "url": "https://uigradients.com",                      "icon": "🌅", "iconType": "emoji", "notes": "Curated CSS gradients with one-click copy. Use sparingly — one gradient as a hero accent, not everywhere.", "tags": ["Design", "Color"] },
+    { "id": "de-12", "name": "Lottie Files",            "url": "https://lottiefiles.com",                      "icon": "✨", "iconType": "emoji", "notes": "JSON-based animations you can drop into any app. Use for: empty states, success confirmations, loading states. A 10KB Lottie file replaces a 2MB GIF.", "tags": ["Design", "Animation"] }
+  ],
+  "notes": [
+    {
+      "id": "de-note-1",
+      "title": "The design–dev handoff that doesn't break",
+      "noteType": "note",
+      "content": "Making designs that translate to code\n\nIn Figma\n• Use Auto Layout on everything. Every frame. No exceptions. It maps directly to CSS flexbox.\n• Name your layers properly. The exported class names and component names come from Figma layer names.\n• Use variables for colours. Design tokens in Figma → CSS variables in code. One source of truth.\n• 4pt grid only. Use multiples of 4 for spacing (4, 8, 12, 16, 24, 32, 48, 64). Tailwind's default scale is 4pt — they'll match naturally.\n\nThe gap between design and code\nMost design–dev friction comes from these:\n1. Animations — Figma can't show timing. Write a note: 200ms ease-out, translateY from +8px\n2. Hover and focus states — design them explicitly, don't let devs guess\n3. Empty states — the zero-item list, the error state, the loading state. Design all three.\n4. Mobile — design mobile-first, then desktop. Easier to expand than compress."
+    },
+    {
+      "id": "de-note-2",
+      "title": "AI Prompt: Design critique",
+      "noteType": "ai-prompt",
+      "content": "I'm going to describe a UI design. Give me a critique from the perspective of a senior product designer at a company like Linear, Stripe, or Vercel — companies known for exceptional design quality.\n\nCritique it on: (1) visual hierarchy — is it clear what the user should look at first, (2) spacing and density — does it feel cramped or airy, (3) typography — is it readable and does it have enough contrast, (4) interaction design — are the affordances clear (what can you tap/click?), (5) accessibility — any obvious WCAG failures.\n\nBe specific and direct. Don't soften the feedback.\n\n[describe your design or paste the URL]"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "pack-job-search",
+  "name": "Job Search & Career",
+  "description": "LinkedIn, Levels.fyi, LeetCode, Glassdoor — land your next role faster.",
+  "icon": "💼",
+  "color": "#64748B",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "js-1",  "name": "LinkedIn Jobs",      "url": "https://www.linkedin.com/jobs",        "icon": "💼", "iconType": "emoji", "notes": "Largest professional job board.", "tags": ["Jobs", "Networking"] },
+    { "id": "js-2",  "name": "Levels.fyi",         "url": "https://www.levels.fyi",               "icon": "📊", "iconType": "emoji", "notes": "Real compensation data for tech roles. Negotiation gold.", "tags": ["Jobs", "Salary"] },
+    { "id": "js-3",  "name": "LeetCode",           "url": "https://leetcode.com",                 "icon": "🧩", "iconType": "emoji", "notes": "Technical interview prep. Top 150 problems covers most interviews.", "tags": ["Jobs", "Interview"] },
+    { "id": "js-4",  "name": "Glassdoor",          "url": "https://www.glassdoor.com",            "icon": "🔍", "iconType": "emoji", "notes": "Company reviews, interview questions, and salary data.", "tags": ["Jobs", "Research"] },
+    { "id": "js-5",  "name": "Wellfound (AngelList)","url": "https://wellfound.com",              "icon": "🚀", "iconType": "emoji", "notes": "Startup jobs with transparent equity and salary.", "tags": ["Jobs", "Startup"] },
+    { "id": "js-6",  "name": "Teal HQ",            "url": "https://www.tealhq.com",               "icon": "🟢", "iconType": "emoji", "notes": "Job application tracker with resume builder.", "tags": ["Jobs", "Organization"] },
+    { "id": "js-7",  "name": "System Design Primer","url": "https://github.com/donnemartin/system-design-primer","icon": "🏗️", "iconType": "emoji", "notes": "Essential reading before any senior engineering interview.", "tags": ["Jobs", "Interview"] },
+    { "id": "js-8",  "name": "Blind",              "url": "https://www.teamblind.com",            "icon": "🙈", "iconType": "emoji", "notes": "Anonymous tech community. Real salary and interview intel.", "tags": ["Jobs", "Community"] },
+    { "id": "js-9",  "name": "Interviewing.io",    "url": "https://interviewing.io",              "icon": "🎤", "iconType": "emoji", "notes": "Anonymous mock interviews with engineers from top companies.", "tags": ["Jobs", "Practice"] },
+    { "id": "js-10", "name": "Resume.io",          "url": "https://resume.io",                    "icon": "📄", "iconType": "emoji", "notes": "ATS-optimized resume builder with templates.", "tags": ["Jobs", "Resume"] },
+    { "id": "js-11", "name": "Otta",               "url": "https://otta.com",                     "icon": "⭕", "iconType": "emoji", "notes": "Curated tech jobs with culture and salary info.", "tags": ["Jobs", "Tech"] },
+    { "id": "js-12", "name": "Hacker News — Who's Hiring","url": "https://news.ycombinator.com/ask","icon": "🟠", "iconType": "emoji", "notes": "Monthly HN hiring threads. Best for remote and startup roles.", "tags": ["Jobs", "Remote"] }
+  ],
+  "notes": []
+}

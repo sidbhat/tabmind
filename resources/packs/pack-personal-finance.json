@@ -1,0 +1,20 @@
+{
+  "id": "pack-personal-finance",
+  "name": "Personal Finance Hub",
+  "description": "Budget, invest, and track money — YNAB, TradingView, and more.",
+  "icon": "💰",
+  "color": "#10B981",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "pf-1",  "name": "YNAB",               "url": "https://app.youneedabudget.com",       "icon": "💰", "iconType": "emoji", "notes": "Zero-based budgeting. Changes how you think about money.", "tags": ["Finance", "Budget"] },
+    { "id": "pf-2",  "name": "TradingView",        "url": "https://www.tradingview.com",          "icon": "📈", "iconType": "emoji", "notes": "Charts for stocks, crypto, forex. Free tier is powerful.", "tags": ["Finance", "Investing"] },
+    { "id": "pf-3",  "name": "Fidelity",           "url": "https://www.fidelity.com",             "icon": "🏦", "iconType": "emoji", "notes": "Brokerage with no trading fees.", "tags": ["Finance", "Brokerage"] },
+    { "id": "pf-4",  "name": "Coinbase",           "url": "https://www.coinbase.com",             "icon": "🪙", "iconType": "emoji", "notes": "Buy, sell, and track cryptocurrency.", "tags": ["Finance", "Crypto"] },
+    { "id": "pf-5",  "name": "Personal Capital",   "url": "https://www.empower.com",              "icon": "📊", "iconType": "emoji", "notes": "Net worth tracker and investment analyzer.", "tags": ["Finance", "Tracking"] },
+    { "id": "pf-6",  "name": "NerdWallet",         "url": "https://www.nerdwallet.com",           "icon": "🤓", "iconType": "emoji", "notes": "Compare credit cards, loans, and banking products.", "tags": ["Finance", "Comparison"] },
+    { "id": "pf-7",  "name": "Compound Interest Calc","url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator","icon": "🧮", "iconType": "emoji", "notes": "SEC's compound interest calculator. Visualize long-term growth.", "tags": ["Finance", "Planning"] },
+    { "id": "pf-8",  "name": "r/personalfinance",  "url": "https://www.reddit.com/r/personalfinance/wiki/index","icon": "💬", "iconType": "emoji", "notes": "The wiki is the best free personal finance guide online.", "tags": ["Finance", "Learning"] }
+  ],
+  "notes": []
+}

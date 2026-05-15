@@ -1,0 +1,24 @@
+{
+  "id": "pack-cloud-devops",
+  "name": "Cloud & DevOps",
+  "description": "AWS, GCP, Azure, Terraform, Datadog — the modern infrastructure toolkit.",
+  "icon": "☁️",
+  "color": "#0070F2",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "cd-1",  "name": "AWS Console",        "url": "https://console.aws.amazon.com",       "icon": "🟠", "iconType": "emoji", "notes": "AWS management console.", "tags": ["Cloud", "AWS"] },
+    { "id": "cd-2",  "name": "Google Cloud Console","url": "https://console.cloud.google.com",    "icon": "🔵", "iconType": "emoji", "notes": "GCP management console.", "tags": ["Cloud", "GCP"] },
+    { "id": "cd-3",  "name": "Azure Portal",       "url": "https://portal.azure.com",             "icon": "🔷", "iconType": "emoji", "notes": "Microsoft Azure management portal.", "tags": ["Cloud", "Azure"] },
+    { "id": "cd-4",  "name": "Terraform Registry", "url": "https://registry.terraform.io",        "icon": "🏗️", "iconType": "emoji", "notes": "Official Terraform provider and module registry.", "tags": ["DevOps", "IaC"] },
+    { "id": "cd-5",  "name": "Datadog",            "url": "https://app.datadoghq.com",            "icon": "🐕", "iconType": "emoji", "notes": "Infrastructure and APM monitoring.", "tags": ["DevOps", "Monitoring"] },
+    { "id": "cd-6",  "name": "Docker Hub",         "url": "https://hub.docker.com",               "icon": "🐳", "iconType": "emoji", "notes": "Container image registry.", "tags": ["DevOps", "Containers"] },
+    { "id": "cd-7",  "name": "GitHub Actions",     "url": "https://github.com/features/actions",  "icon": "⚡", "iconType": "emoji", "notes": "CI/CD built into GitHub.", "tags": ["DevOps", "CI/CD"] },
+    { "id": "cd-8",  "name": "Vercel",             "url": "https://vercel.com",                   "icon": "▲", "iconType": "emoji", "notes": "Zero-config frontend deployment.", "tags": ["Cloud", "Deploy"] },
+    { "id": "cd-9",  "name": "Cloudflare Dashboard","url": "https://dash.cloudflare.com",         "icon": "🟡", "iconType": "emoji", "notes": "DNS, CDN, Workers, and security.", "tags": ["Cloud", "CDN"] },
+    { "id": "cd-10", "name": "Grafana Cloud",      "url": "https://grafana.com",                  "icon": "📊", "iconType": "emoji", "notes": "Observability platform — metrics, logs, traces.", "tags": ["DevOps", "Monitoring"] },
+    { "id": "cd-11", "name": "PlanetScale",        "url": "https://planetscale.com",              "icon": "🪐", "iconType": "emoji", "notes": "Serverless MySQL with branching workflow.", "tags": ["Cloud", "Database"] },
+    { "id": "cd-12", "name": "Supabase",           "url": "https://supabase.com",                 "icon": "🟢", "iconType": "emoji", "notes": "Open-source Firebase alternative. Postgres + Auth + Storage.", "tags": ["Cloud", "Database"] }
+  ],
+  "notes": []
+}

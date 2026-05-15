@@ -1,0 +1,23 @@
+{
+  "id": "pack-designer-toolkit",
+  "name": "Designer Toolkit",
+  "description": "Figma, Dribbble, Coolors, Unsplash, and every design resource.",
+  "icon": "🎨",
+  "color": "#EC4899",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "ds-1",  "name": "Figma",              "url": "https://figma.com",                    "icon": "🎨", "iconType": "emoji", "notes": "The industry-standard design tool.", "tags": ["Design", "UI"] },
+    { "id": "ds-2",  "name": "Dribbble",           "url": "https://dribbble.com",                 "icon": "🏀", "iconType": "emoji", "notes": "Design inspiration and community.", "tags": ["Design", "Inspiration"] },
+    { "id": "ds-3",  "name": "Unsplash",           "url": "https://unsplash.com",                 "icon": "📷", "iconType": "emoji", "notes": "Free high-quality stock photos.", "tags": ["Design", "Assets"] },
+    { "id": "ds-4",  "name": "Coolors",            "url": "https://coolors.co",                   "icon": "🎨", "iconType": "emoji", "notes": "Color palette generator. Hit spacebar to iterate.", "tags": ["Design", "Color"] },
+    { "id": "ds-5",  "name": "Google Fonts",       "url": "https://fonts.google.com",             "icon": "🔤", "iconType": "emoji", "notes": "1500+ free web fonts.", "tags": ["Design", "Typography"] },
+    { "id": "ds-6",  "name": "Heroicons",          "url": "https://heroicons.com",                "icon": "✨", "iconType": "emoji", "notes": "Beautiful hand-crafted SVG icons by Tailwind team.", "tags": ["Design", "Icons"] },
+    { "id": "ds-7",  "name": "Tailwind UI",        "url": "https://tailwindui.com",               "icon": "💨", "iconType": "emoji", "notes": "Production-ready UI components built with Tailwind.", "tags": ["Design", "Components"] },
+    { "id": "ds-8",  "name": "Mobbin",             "url": "https://mobbin.com",                   "icon": "📱", "iconType": "emoji", "notes": "Real app UI patterns from top products. Best UX reference.", "tags": ["Design", "UX"] },
+    { "id": "ds-9",  "name": "Lottie Files",       "url": "https://lottiefiles.com",              "icon": "✨", "iconType": "emoji", "notes": "Free animations in JSON format. Drop into any app.", "tags": ["Design", "Animation"] },
+    { "id": "ds-10", "name": "Framer",             "url": "https://framer.com",                   "icon": "🔵", "iconType": "emoji", "notes": "Design and publish websites with interactions.", "tags": ["Design", "Prototyping"] },
+    { "id": "ds-11", "name": "Contrast Checker",  "url": "https://webaim.org/resources/contrastchecker", "icon": "⚫", "iconType": "emoji", "notes": "WCAG accessibility contrast checker.", "tags": ["Design", "Accessibility"] }
+  ],
+  "notes": []
+}

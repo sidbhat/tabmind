@@ -1,0 +1,24 @@
+{
+  "id": "pack-developer-essentials",
+  "name": "Developer Essentials",
+  "description": "GitHub, VS Code, MDN, Stack Overflow, and every dev resource in one workspace.",
+  "icon": "💻",
+  "color": "#0070F2",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "dev-1",  "name": "GitHub",            "url": "https://github.com",                   "icon": "🐙", "iconType": "emoji", "notes": "Where the world builds software.", "tags": ["Dev", "Git"] },
+    { "id": "dev-2",  "name": "MDN Web Docs",      "url": "https://developer.mozilla.org",        "icon": "📖", "iconType": "emoji", "notes": "The definitive HTML/CSS/JS reference.", "tags": ["Dev", "Docs"] },
+    { "id": "dev-3",  "name": "Stack Overflow",    "url": "https://stackoverflow.com",            "icon": "📚", "iconType": "emoji", "notes": "Every answer you'll ever need.", "tags": ["Dev", "Help"] },
+    { "id": "dev-4",  "name": "VS Code Online",    "url": "https://vscode.dev",                   "icon": "🔵", "iconType": "emoji", "notes": "VS Code in the browser. No install needed.", "tags": ["Dev", "Editor"] },
+    { "id": "dev-5",  "name": "CodePen",           "url": "https://codepen.io",                   "icon": "✏️", "iconType": "emoji", "notes": "Live HTML/CSS/JS playground.", "tags": ["Dev", "Frontend"] },
+    { "id": "dev-6",  "name": "Regex101",          "url": "https://regex101.com",                 "icon": "🔣", "iconType": "emoji", "notes": "Build and test regular expressions interactively.", "tags": ["Dev", "Tools"] },
+    { "id": "dev-7",  "name": "JSON Formatter",    "url": "https://jsonformatter.curiousconcept.com", "icon": "{ }", "iconType": "emoji", "notes": "Validate and pretty-print JSON.", "tags": ["Dev", "Tools"] },
+    { "id": "dev-8",  "name": "Can I Use",         "url": "https://caniuse.com",                  "icon": "✅", "iconType": "emoji", "notes": "Browser compatibility for CSS and JS features.", "tags": ["Dev", "Frontend"] },
+    { "id": "dev-9",  "name": "npm",               "url": "https://www.npmjs.com",                "icon": "📦", "iconType": "emoji", "notes": "Node package registry. 2M+ packages.", "tags": ["Dev", "Node"] },
+    { "id": "dev-10", "name": "DevDocs",           "url": "https://devdocs.io",                   "icon": "📄", "iconType": "emoji", "notes": "Offline-capable docs for 100+ technologies in one place.", "tags": ["Dev", "Docs"] },
+    { "id": "dev-11", "name": "Hoppscotch",        "url": "https://hoppscotch.io",                "icon": "🟢", "iconType": "emoji", "notes": "Open-source API testing tool. Postman alternative.", "tags": ["Dev", "API"] },
+    { "id": "dev-12", "name": "Excalidraw",        "url": "https://excalidraw.com",               "icon": "✏️", "iconType": "emoji", "notes": "Whiteboard for architecture diagrams. Sketch-style.", "tags": ["Dev", "Diagramming"] }
+  ],
+  "notes": []
+}

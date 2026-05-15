@@ -1,0 +1,14 @@
+{
+  "id": "pack-github-essential-repos",
+  "name": "Essential GitHub Repos",
+  "description": "system-design-primer, nanoGPT, developer-roadmap — the repos every engineer should have saved.",
+  "icon": "⭐",
+  "color": "#3B82F6",
+  "version": "1.0",
+  "lastUpdated": "2026-05-04",
+  "globalShortcuts": [
+    { "id": "gh-1",  "name": "system-design-primer", "url": "https://github.com/donnemartin/system-design-primer", "icon": "🏗️", "iconType": "emoji", "notes": "Learn how to design large-scale systems. Interview preparation and real-world architecture.", "tags": ["GitHub", "Dev", "Learning"] },
+    { "id": "gh-2",  "name": "nanoGPT", "url": "https://github.com/karpathy/nanoGPT", "icon": "🧠", "iconType": "emoji", "notes": "Andrej Karpathy's minimal implementation of GPT. ~300 lines, teaches everything.", "tags": ["GitHub", "AI", "Learning"] },
+    { "id": "gh-3",  "name": "developer-roadmap", "url": "https://github.com/kamranahmedse/developer-roadmap", "icon": "🗺️", "iconType": "emoji", "notes": "Community-driven roadmaps for all tech paths. Frontend, backend, DevOps, AI, and more.", "tags": ["GitHub", "Dev", "Learning"] }
+  ]
+}
