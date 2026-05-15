@@ -1,0 +1,37 @@
+name: Pack Request
+description: Suggest a new workspace pack for the TabMind marketplace
+labels: ["pack-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Got a great set of links for a specific workflow or role? Suggest it as a pack.
+        Good packs have 8–15 focused links and a clear audience.
+
+  - type: input
+    id: pack-name
+    attributes:
+      label: Pack name
+      placeholder: "e.g. React Developer Essentials"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Who is this for?
+      description: Describe the role or workflow this pack serves.
+      placeholder: "e.g. Frontend developers working with React + TypeScript"
+    validations:
+      required: true
+
+  - type: textarea
+    id: links
+    attributes:
+      label: Key links to include
+      description: List the most important URLs for this pack (name + URL).
+      placeholder: |
+        - React Docs: https://react.dev
+        - TypeScript Handbook: https://www.typescriptlang.org/docs
+    validations:
+      required: true
