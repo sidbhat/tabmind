@@ -14,7 +14,7 @@
     <img src="https://img.shields.io/badge/Chrome-Install%20Free-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install on Chrome" />
   </a>
   &nbsp;
-  <a href="https://sidbhat.github.io/sap-pro-toolkit/marketplace.html">
+  <a href="https://sidbhat.github.io/tabmind/marketplace.html">
     <img src="https://img.shields.io/badge/Packs-Browse%20Marketplace-7C3AED?style=for-the-badge" alt="Pack Marketplace" />
   </a>
   &nbsp;
@@ -118,7 +118,7 @@ No new app. No tab switching. No account. Just instant access to everything you 
 
 Browse and install curated workspace packs for your role:
 
-**[→ Open Pack Marketplace](https://sidbhat.github.io/sap-pro-toolkit/marketplace.html)**
+**[→ Open Pack Marketplace](https://sidbhat.github.io/tabmind/marketplace.html)**
 
 Packs available for: **AI & Dev** · **Build & Ship** · **Career & Money** · **Learn & Signal** · **SAP**
 
