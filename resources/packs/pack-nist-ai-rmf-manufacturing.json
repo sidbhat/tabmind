@@ -1,0 +1,77 @@
+{
+  "id": "pack-nist-ai-rmf-manufacturing",
+  "name": "NIST AI RMF – Manufacturing",
+  "description": "Aggregated checklist for NIST AI Risk Management Framework (Govern, Map, Measure, Manage) applied to industrial manufacturing AI use cases. Public sources only.",
+  "icon": "🛡️",
+  "color": "#1E40AF",
+  "version": "1.0",
+  "lastUpdated": "2027-01-01",
+  "globalShortcuts": [
+    {
+      "id": "nist-rmf-official",
+      "name": "NIST AI RMF Official",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "icon": "📘",
+      "notes": "Official NIST AI Risk Management Framework 1.0 and resources"
+    },
+    {
+      "id": "nist-airc-core",
+      "name": "AI RMF Core Functions",
+      "url": "https://airc.nist.gov/airmf-resources/airmf/5-sec-core/",
+      "icon": "⚙️",
+      "notes": "Govern, Map, Measure, Manage core functions"
+    },
+    {
+      "id": "nist-playbook",
+      "name": "NIST AI RMF Playbook",
+      "url": "https://airc.nist.gov/airmf-resources/playbook/",
+      "icon": "📖",
+      "notes": "Practical actions and resources for each function"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-nist-overview",
+      "title": "NIST AI RMF Overview (Public Aggregate)",
+      "content": "# NIST AI RMF – Manufacturing Application\n\nVoluntary framework (NIST AI 100-1, 2023). Four core functions:\n\n- **Govern**: Culture, policies, roles, risk tolerance, inventory\n- **Map**: Context, intended use, impacts, limitations, third-party risks\n- **Measure**: Evaluation methods, monitoring, trustworthy characteristics\n- **Manage**: Prioritize, treat risks, decide to proceed, incident response\n\nAll content aggregated from public NIST documentation. No proprietary or confidential material.\n\nSources: nist.gov, airc.nist.gov",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723000000
+    },
+    {
+      "id": "note-nist-govern-checklist",
+      "title": "GOVERN – Manufacturing Checklist",
+      "content": "# GOVERN Function Checklist\n\n☐ AI governance roles defined (IT, OT, Quality, Operations, Legal)\n☐ Risk tolerance and decision rights documented for manufacturing AI\n☐ Inventory of AI systems (ERP agents, vision QC, predictive maintenance, shop-floor assistants)\n☐ Third-party AI / model risk process in place\n☐ Policies aligned with existing quality, safety, and data governance\n☐ Regular review cadence established\n\nPublic reference: NIST AI RMF Core – Govern",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723001000
+    },
+    {
+      "id": "note-nist-map-checklist",
+      "title": "MAP – Manufacturing Checklist",
+      "content": "# MAP Function Checklist\n\n☐ Intended purpose and deployment context documented for each agent/system\n☐ Affected parties identified (operators, quality, maintenance, customers)\n☐ Benefits, costs, and potential harms mapped (safety, quality, downtime)\n☐ Limitations and known failure modes recorded\n☐ Data sources and third-party components inventoried\n☐ Human oversight points defined\n\nPublic reference: NIST AI RMF Core – Map",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723002000
+    },
+    {
+      "id": "note-nist-measure-manage",
+      "title": "MEASURE & MANAGE Checklist",
+      "content": "# MEASURE & MANAGE\n\n## Measure\n☐ Evaluation methods defined (accuracy, drift, safety metrics)\n☐ Baseline performance recorded\n☐ Ongoing monitoring plan in place\n☐ Human-AI interaction testing completed\n\n## Manage\n☐ Risks prioritized by impact and likelihood\n☐ Treatment plans documented (mitigate, accept, transfer, avoid)\n☐ Decision to proceed / not proceed recorded with rationale\n☐ Incident response and escalation path defined\n☐ Residual risks communicated to stakeholders\n\nPublic reference: NIST AI RMF Core – Measure & Manage",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723003000
+    },
+    {
+      "id": "note-nist-prompt",
+      "title": "Prompt: NIST RMF Gap Summary",
+      "content": "\"Summarize gaps against the NIST AI RMF Govern/Map/Measure/Manage functions for this manufacturing AI use case based on the completed checklists. List top 5 gaps, recommended actions, and owners.\"",
+      "noteType": "ai-prompt",
+      "icon": "ai",
+      "timestamp": 1735723004000,
+      "aiConfig": {
+        "defaultModel": "gpt-4-turbo"
+      }
+    }
+  ]
+}
