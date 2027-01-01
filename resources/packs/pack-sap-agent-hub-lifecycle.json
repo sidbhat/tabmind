@@ -1,0 +1,69 @@
+{
+  "id": "pack-sap-agent-hub-lifecycle",
+  "name": "SAP AI Agent Hub Lifecycle",
+  "description": "Aggregated public lifecycle and governance checklist for SAP AI Agent Hub (LeanIX). Discovery to decommission. Public SAP Help and product information only.",
+  "icon": "🎯",
+  "color": "#0070F2",
+  "version": "1.0",
+  "lastUpdated": "2027-01-01",
+  "globalShortcuts": [
+    {
+      "id": "agent-hub-help",
+      "name": "SAP AI Agent Hub Help",
+      "url": "https://help.sap.com/docs/ai-agent-hub",
+      "icon": "📘",
+      "notes": "Official SAP Help Portal for AI Agent Hub"
+    },
+    {
+      "id": "agent-hub-leanix",
+      "name": "AI Agent Hub in LeanIX",
+      "url": "https://www.leanix.net/en/ai-agent-hub",
+      "icon": "🏛️",
+      "notes": "LeanIX product page – discovery, governance, radar"
+    },
+    {
+      "id": "agent-hub-architecture",
+      "name": "SAP Architecture Center – Agent Hub",
+      "url": "https://architecture.learning.sap.com",
+      "icon": "🏗️",
+      "notes": "Public reference architecture for Agent Hub and Agent Identity"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-hub-overview",
+      "title": "SAP AI Agent Hub Overview (Public Aggregate)",
+      "content": "# SAP AI Agent Hub – Public Lifecycle Aggregate\n\nCentral inventory and governance for AI agents, LLMs, and MCP servers.\n\nTypical public stages referenced:\n- Plan & Build\n- Discover & Provision\n- Observe & Analyze\n- Secure & Govern (verification)\n- Optimize & Decommission\n\nCommon status path: Proposed → Evaluated → Approved → Active → Retired\n\nAll content aggregated from public SAP Help, LeanIX, and Architecture Center materials. No confidential or internal information.",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723100000
+    },
+    {
+      "id": "note-hub-lifecycle-checklist",
+      "title": "Agent Hub Lifecycle Checklist",
+      "content": "# Agent Lifecycle Checklist (Public)\n\n## Discover & Inventory\n☐ Discovery sources connected (SAP, Microsoft, Google, AWS, ServiceNow, etc.)\n☐ Discovery Inbox reviewed and agents added to inventory\n☐ Fact sheets created with owner, purpose, process alignment\n\n## Evaluate & Verify\n☐ Risk rating and architecture decisions recorded\n☐ Verification criteria applied\n☐ Status set to Verified or Rejected with rationale\n☐ Only verified agents allowed in production workflows\n\n## Observe & Optimize\n☐ Usage and performance monitored\n☐ Business value / process alignment reviewed\n☐ Redundant or low-value agents identified\n\n## Decommission\n☐ No active process dependencies\n☐ Owners notified\n☐ Status updated and fact sheet archived\n\nSources: SAP Help Portal (AI Agent Hub), LeanIX public materials",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723101000
+    },
+    {
+      "id": "note-hub-governance-checklist",
+      "title": "Governance Evidence Checklist",
+      "content": "# Evidence to Capture in Agent Hub\n\n☐ Named owner (business + technical)\n☐ Risk classification\n☐ Intended use and process context\n☐ Data access scope\n☐ Verification decision and date\n☐ Architecture decision record (if applicable)\n☐ Decommission plan for end-of-life\n\nPublic reference: SAP AI Agent Hub verification and lifecycle documentation",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723102000
+    },
+    {
+      "id": "note-hub-prompt",
+      "title": "Prompt: Agent Hub Readiness Summary",
+      "content": "\"Based on the completed Agent Hub lifecycle checklist, summarize readiness for manufacturing agents. List missing verification evidence, recommended next steps, and owners.\"",
+      "noteType": "ai-prompt",
+      "icon": "ai",
+      "timestamp": 1735723103000,
+      "aiConfig": {
+        "defaultModel": "gpt-4-turbo"
+      }
+    }
+  ]
+}
