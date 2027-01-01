@@ -1,0 +1,62 @@
+{
+  "id": "pack-iso-42001-evidence",
+  "name": "ISO 42001 Evidence Mapping",
+  "description": "Aggregated public mapping of ISO/IEC 42001:2023 Annex A control areas to evidence that can be collected in SAP AI environments. Public standard summaries only.",
+  "icon": "📋",
+  "color": "#059669",
+  "version": "1.0",
+  "lastUpdated": "2027-01-01",
+  "globalShortcuts": [
+    {
+      "id": "iso-42001-official",
+      "name": "ISO/IEC 42001 Official",
+      "url": "https://www.iso.org/standard/81230.html",
+      "icon": "📘",
+      "notes": "Official ISO page for AI management system standard"
+    },
+    {
+      "id": "iso-42001-overview",
+      "name": "ISO 42001 Overview",
+      "url": "https://www.iso.org/standard/81230.html",
+      "icon": "ℹ️",
+      "notes": "Public description of the Artificial Intelligence Management System (AIMS)"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-iso-overview",
+      "title": "ISO/IEC 42001 Overview (Public Aggregate)",
+      "content": "# ISO/IEC 42001:2023 – Public Aggregate\n\nFirst international AI management system standard (AIMS).\n\n- Clauses 4–10: Management system requirements (context, leadership, planning, support, operation, evaluation, improvement)\n- Annex A: 38 reference controls in 9 areas (A.2 to A.10)\n- Controls are selected via risk treatment and recorded in a Statement of Applicability\n- Certification is voluntary and covers the management system, not individual models\n\nAll content is a high-level aggregate of publicly available summaries. Consult the official standard for authoritative requirements.",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723200000
+    },
+    {
+      "id": "note-iso-control-areas",
+      "title": "Annex A Control Areas (Public Summary)",
+      "content": "# Annex A Control Areas (9 groups, 38 controls)\n\n- **A.2** Policies related to AI\n- **A.3** Internal organisation\n- **A.4** Resources for AI systems\n- **A.5** Assessing impacts of AI systems\n- **A.6** AI system life cycle\n- **A.7** Data for AI systems\n- **A.8** Information for interested parties\n- **A.9** Use of AI systems\n- **A.10** Third-party and customer relationships\n\nPublic reference: ISO/IEC 42001:2023 Annex A",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723201000
+    },
+    {
+      "id": "note-iso-sap-evidence",
+      "title": "Evidence Mapping to SAP Artifacts",
+      "content": "# Example Evidence Mapping (Public)\n\n| Control Area | Possible SAP Evidence |\n|--------------|-----------------------|\n| A.2 Policies | Documented AI policy, review records |\n| A.3 Roles | Named owners in Agent Hub fact sheets |\n| A.5 Impacts | Impact assessment records linked to agents |\n| A.6 Lifecycle | Agent Hub lifecycle status + Cloud ALM logs |\n| A.7 Data | Data quality notes, readiness check results |\n| A.9 Use | Intended use documented on fact sheets |\n| A.10 Third-party | Supplier / model inventory in Agent Hub |\n\nThis is an illustrative aggregate only. Not an official mapping.",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735723202000
+    },
+    {
+      "id": "note-iso-prompt",
+      "title": "Prompt: ISO 42001 Gap Summary",
+      "content": "\"Summarize gaps against the nine ISO/IEC 42001 Annex A control areas for this manufacturing AI deployment based on available evidence. List top gaps and suggested evidence to collect.\"",
+      "noteType": "ai-prompt",
+      "icon": "ai",
+      "timestamp": 1735723203000,
+      "aiConfig": {
+        "defaultModel": "gpt-4-turbo"
+      }
+    }
+  ]
+}
