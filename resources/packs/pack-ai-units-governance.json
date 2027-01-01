@@ -1,0 +1,75 @@
+{
+  "id": "pack-ai-units-governance",
+  "name": "AI Units & Governance",
+  "description": "AI Units tracking, consumption planning, SAP for Me links, and BAIP governance notes for SAP AI rollouts",
+  "icon": "📊",
+  "color": "#7C3AED",
+  "version": "1.0",
+  "lastUpdated": "2027-01-01",
+  "globalShortcuts": [
+    {
+      "id": "aiu-sap-for-me",
+      "name": "SAP for Me Business AI Tab",
+      "url": "https://me.sap.com",
+      "icon": "📈",
+      "notes": "AI Units available, monthly consumption, and breakdown by product/feature"
+    },
+    {
+      "id": "aiu-joule-analytics",
+      "name": "Joule Analytics Center",
+      "url": "https://help.sap.com",
+      "icon": "🔍",
+      "notes": "Usage behavior behind the meter (scenarios, interactions)"
+    },
+    {
+      "id": "aiu-cost-estimator",
+      "name": "Generative AI Hub Cost Estimator",
+      "url": "https://discovery-center.cloud.sap/estimator",
+      "icon": "🧮",
+      "notes": "Estimate consumption for models and volumes"
+    },
+    {
+      "id": "aiu-baip-docs",
+      "name": "BAIP Governance Overview",
+      "url": "https://help.sap.com",
+      "icon": "🛡️",
+      "notes": "AI Agent Hub, agent identity, and audit controls"
+    },
+    {
+      "id": "aiu-success-plan",
+      "name": "Advanced Success Plan AI Services",
+      "url": "https://www.sap.com",
+      "icon": "📋",
+      "notes": "Readiness checks, activation support, and post-go-live reviews"
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-aiu-baseline",
+      "title": "AI Units Baseline Measurement",
+      "content": "# AI Units Baseline Plan\n\n1. Deploy to a representative sample (10-15% of users or one plant/line).\n2. Measure for 30 days: actions per workflow, frequency, complexity.\n3. Record owner, trigger, and typical steps per agent run.\n4. Pull SAP for Me weekly and keep a local copy.\n5. Set 80% pause rule for highest-burn agents.\n6. Forecast annual need before buying more units.\n\nBase AI is free; Premium (agents) consumes units (~0.02 per action in 2026). Unused units expire after 12 months.",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735722100000
+    },
+    {
+      "id": "note-aiu-governance",
+      "title": "BAIP Governance Checklist",
+      "content": "# BAIP / Agent Governance Checklist\n\n☐ Agent identity configured in Cloud Identity Services\n☐ Risk classification and owner assigned in AI Agent Hub\n☐ Human-approval limits defined for critical actions\n☐ Audit trail reviewed (what AI modified in business records)\n☐ Key Management Service approach decided if needed\n☐ Post-activation 90-day review scheduled\n\nUse this before activating manufacturing agents.",
+      "noteType": "note",
+      "icon": "0",
+      "timestamp": 1735722101000
+    },
+    {
+      "id": "note-aiu-prompt",
+      "title": "Prompt: AI Units Forecast",
+      "content": "\"Forecast AI Units for the next 12 months given these agent workflows: [list agents, estimated actions per run, runs per month]. Flag highest consumers, suggest pause thresholds at 80%, and outline a baseline measurement plan.\"",
+      "noteType": "ai-prompt",
+      "icon": "ai",
+      "timestamp": 1735722102000,
+      "aiConfig": {
+        "defaultModel": "gpt-4-turbo"
+      }
+    }
+  ]
+}
