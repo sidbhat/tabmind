@@ -9,22 +9,21 @@
   <link rel="apple-touch-icon" href="icons/icon-128.png">
 
   <!-- Primary SEO -->
-  <meta name="description" content="TabMind is a free Chrome extension that keeps your most important links, notes, and context one click away in the browser side panel. Install curated packs for developers, SAP professionals, designers, and more.">
-  <meta name="keywords" content="Chrome extension, browser side panel, tab manager, link organizer, bookmark manager, workspace organizer, developer tools, SAP extension, Chrome productivity, curated link packs, Chrome new tab, team links">
+  <meta name="description" content="TabMind is a Chrome side panel for organizing links, notes, and workspaces. Browse curated packs for development, work, and personal projects.">
+  <meta name="keywords" content="Chrome extension, browser side panel, tab manager, link organizer, bookmark manager, workspace organizer, developer tools, curated link packs">
   <meta name="author" content="TabMind">
   <meta name="robots" content="index, follow">
-
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="TabMind — Chrome Side Panel for Links, Notes &amp; Workspaces">
-  <meta property="og:description" content="Stop tabbing through bookmarks. TabMind puts your most-used links, notes, and context one click away — organised by workspace. Free Chrome extension with 28 curated packs.">
+  <meta property="og:description" content="TabMind is a Chrome side panel for organizing links, notes, and workspaces. Browse curated packs for work and personal projects. Workspace content is stored locally; public pack data is fetched as needed.">
   <meta property="og:site_name" content="TabMind">
   <meta property="og:image" content="https://raw.githubusercontent.com/sidbhat/tabmind/main/icons/icon-128.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="TabMind — Chrome Side Panel for Links, Notes &amp; Workspaces">
-  <meta name="twitter:description" content="Stop tabbing through bookmarks. TabMind puts your most-used links, notes, and context one click away — free Chrome extension with 28 curated packs.">
+  <meta name="twitter:description" content="TabMind is a Chrome side panel for organizing links, notes, and workspaces. Browse curated packs for work and personal projects. Workspace content is stored locally; public pack data is fetched as needed.">
   <meta name="twitter:image" content="https://raw.githubusercontent.com/sidbhat/tabmind/main/icons/icon-128.png">
 
   <!-- Structured Data -->
@@ -35,12 +34,12 @@
     "name": "TabMind",
     "operatingSystem": "Chrome",
     "applicationCategory": "BrowserApplication",
-    "description": "A free Chrome extension that keeps your most important links, notes, and context one click away in the browser side panel. Install curated packs for any role — developers, SAP professionals, designers, and more.",
+    "description": "A Chrome side panel for organizing links, notes, and workspaces. Browse curated packs for development, work, and personal projects.",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
     "url": "https://chromewebstore.google.com/detail/ebbghnpjplmnmicemhicjcpcpfjjkcla",
     "downloadUrl": "https://chromewebstore.google.com/detail/ebbghnpjplmnmicemhicjcpcpfjjkcla",
-    "featureList": ["Browser side panel", "Curated link packs", "Smart workspaces", "Instant search", "Local & private storage", "Notes & context"],
-    "keywords": "Chrome extension, tab manager, side panel, link organizer, bookmark manager, workspace, developer tools, SAP"
+    "featureList": ["Browser side panel", "Curated link packs", "Smart workspaces", "Instant search", "Local-first storage", "Notes & context"],
+    "keywords": "Chrome extension, tab manager, side panel, link organizer, bookmark manager, workspace, developer tools"
   }
   </script>
   <style>
@@ -240,7 +239,7 @@
       margin-top: 1px;
     }
 
-    .how-to-body {}
+    .how-to-body { min-width: 0; flex: 1; }
 
     .how-to-title {
       font-size: 14px;
@@ -427,6 +426,9 @@
     .pack-info { flex: 1; min-width: 0; }
     .pack-name { font-size: 14px; font-weight: 700; color: var(--text-primary); line-height: 1.3; margin-bottom: 4px; }
     .pack-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.45; }
+    .pack-updated { display:flex; align-items:center; gap:4px; margin-top:6px; color:var(--text-tertiary); font-size:10px; }
+    .pack-updated-icon { color:var(--primary); font-size:12px; }
+    .marketplace-disclaimer { margin: 0 0 20px; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; background: #F1F5F9; color: var(--text-secondary); font-size: 12px; line-height: 1.55; }
 
     .pack-footer {
       display: flex;
@@ -582,6 +584,11 @@
       .pack-grid { grid-template-columns: 1fr; }
       .features-grid { grid-template-columns: 1fr; }
       .how-to { flex-direction: column; gap: 10px; }
+      .how-to-body { width: 100%; min-width: 0; }
+      .how-to-steps { padding-left: 0; }
+      .how-to-steps li { min-width: 0; overflow-wrap: anywhere; }
+      #copyToast { left: 16px; right: 16px; width: auto; max-width: calc(100vw - 64px); white-space: normal; text-align: center; transform: translateY(60px); }
+      #copyToast.show { transform: translateY(0); }
     }
   </style>
 </head>
@@ -614,9 +621,9 @@
   </div>
 
   <div class="hero-stats">
-    <span><strong>28</strong> packs</span>
+    <span><strong>29</strong> packs</span>
     <span class="hero-sep">·</span>
-    <span><strong>5</strong> categories</span>
+    <span><strong>6</strong> categories</span>
     <span class="hero-sep">·</span>
     <span>Free &amp; on GitHub</span>
   </div>
@@ -627,7 +634,7 @@
   <div class="overview-inner">
     <p class="overview-headline">What is TabMind?</p>
     <h2 class="overview-title">The workspace layer your browser never had</h2>
-    <p class="overview-desc">TabMind lives in Chrome's side panel. It replaces scattered bookmarks with smart workspaces — role-based collections of links, notes, and context that stay with you across every tab. No new app, no tab switching, just instant access.</p>
+    <p class="overview-desc">TabMind lives in Chrome's side panel. It replaces scattered bookmarks with smart workspaces — role-based collections of links, notes, and context that stay with you across every tab. Pack previews and imports retrieve their public JSON from GitHub; opening saved links and loading favicons can also make network requests.</p>
 
     <div class="features-grid">
       <div class="feature-card">
@@ -643,7 +650,7 @@
       <div class="feature-card">
         <span class="feature-icon">📦</span>
         <div class="feature-name">One-Click Packs</div>
-        <div class="feature-desc">Install curated link collections for any role — developer, AI builder, SAP professional, finance — and have your workspace ready in seconds.</div>
+        <div class="feature-desc">Install curated link collections for development, work, finance, and other workflows — and have your workspace ready in seconds.</div>
       </div>
       <div class="feature-card">
         <span class="feature-icon">📝</span>
@@ -652,8 +659,8 @@
       </div>
       <div class="feature-card">
         <span class="feature-icon">🔒</span>
-        <div class="feature-name">Local &amp; Private</div>
-        <div class="feature-desc">Everything stored in chrome.storage.local. No account, no server, no tracking. Your links never leave your browser.</div>
+        <div class="feature-name">Local storage</div>
+        <div class="feature-desc">Workspace content is stored in chrome.storage.local. Pack previews and imports fetch public pack JSON; webpages and configured favicon services may also receive requests when used.</div>
       </div>
     </div>
 
@@ -664,7 +671,7 @@
         <ol class="how-to-steps">
           <li data-n="1.">Open TabMind: click the <strong>TabMind icon</strong> in your Chrome toolbar. (Not visible? Click the puzzle piece 🧩 → pin TabMind first.)</li>
           <li data-n="2.">Click the <strong>Packs</strong> button at the bottom of TabMind — browse packs, click one to preview, then click <strong>Import Selected</strong>.</li>
-          <li data-n="3.">Or install from this page: click <strong>Preview</strong> on any pack → <strong>Copy URL</strong> → in TabMind open <strong>⚙ Settings → Import from URL</strong> → paste and import.</li>
+          <li data-n="3.">Or install from this page: click <strong>Preview</strong> on any pack → <strong>Copy URL</strong> → in TabMind open <strong>Workspace Packs → Import from URL</strong> → paste and import. Shared-workspace links carry their links and notes; review content before sharing.</li>
         </ol>
       </div>
     </div>
@@ -694,7 +701,8 @@
   </div>
 
   <p class="packs-section-label">Pack Marketplace</p>
-  <h2 class="packs-section-title">Curated packs for every role</h2>
+  <h2 class="packs-section-title">29 curated packs for work and everyday projects</h2>
+  <p class="marketplace-disclaimer">TabMind is independent and not affiliated with or endorsed by SAP or NIST. Packs may link to their public resources, but pack summaries and templates are independently curated—not vendor documentation, official guidance, assessments, or certifications. Verify current requirements with the source organizations.</p>
 
   <div class="controls">
     <div class="search-wrap">
@@ -704,13 +712,12 @@
       <input id="searchInput" type="text" placeholder="Search packs…" autocomplete="off">
     </div>
     <div class="cat-tabs" id="catTabs">
-      <button class="cat-tab active" data-cat="" data-label="all">All</button>
       <button class="cat-tab" data-cat="ai-dev" data-label="ai-dev">AI &amp; Dev</button>
       <button class="cat-tab" data-cat="build" data-label="build">Build &amp; Ship</button>
       <button class="cat-tab" data-cat="career" data-label="career">Career &amp; Money</button>
       <button class="cat-tab" data-cat="learn" data-label="learn">Learn &amp; Signal</button>
       <button class="cat-tab" data-cat="sap" data-label="sap">SAP</button>
-      <button class="cat-tab" data-cat="" data-label="general">General</button>
+      <button class="cat-tab" data-cat="general" data-label="general">General</button>
     </div>
   </div>
 
@@ -721,7 +728,7 @@
   </div>
 </main>
 
-<footer class="site-footer">
+  <p class="site-footer">
   <p>
     TabMind is a free Chrome extension for professionals who move fast.<br>
     <a href="https://github.com/sidbhat/tabmind">GitHub</a> ·
@@ -732,40 +739,41 @@
   </p>
 </footer>
 
-<div id="copyToast">URL copied — open TabMind → Settings → Import from a custom URL</div>
+<div id="copyToast">URL copied — open TabMind → Workspace Packs → Import from URL</div>
 
 <script>
   const RAW_BASE = 'https://raw.githubusercontent.com/sidbhat/tabmind/main/resources/';
 
   const PACK_CATALOG = [
-    { file: 'packs/pack-ai-power-user.json',        icon: '🤖', name: 'AI Power User',            desc: 'ChatGPT, Claude, Gemini, Perplexity and every AI tool you need daily.',                                                    category: 'ai-dev', tags: ['AI', 'Tools', 'LLMs'] },
-    { file: 'packs/pack-developer-essentials.json', icon: '💻', name: 'Developer Essentials',      desc: 'GitHub, VS Code, MDN, Stack Overflow, and every dev resource.',                                                            category: 'ai-dev', tags: ['Dev', 'Tools', 'Reference'] },
-    { file: 'packs/pack-ai-builder.json',           icon: '🛠', name: 'AI Builder Stack',          desc: 'Ship AI-powered products — not just use AI tools. The stack for builders going from idea to production.',                 category: 'ai-dev', tags: ['AI', 'Build', 'Startup'] },
-    { file: 'packs/pack-ai-first-devops.json',      icon: '☁️', name: 'AI-First DevOps',           desc: "Infrastructure for teams shipping AI products — observability, edge, secrets, and CI/CD that doesn't get in the way.",   category: 'ai-dev', tags: ['DevOps', 'AI', 'IaC'] },
-    { file: 'packs/pack-claude-skills.json',        icon: '🟣', name: 'Claude Mastery',            desc: 'Go beyond the chat box — Claude Code, MCP servers, prompt patterns, and the Anthropic ecosystem for builders.',          category: 'ai-dev', tags: ['Claude', 'AI', 'Prompts'] },
-    { file: 'packs/pack-ai-github-repos.json',      icon: '⭐', name: 'AI GitHub Repos',           desc: 'The repos that actually teach you how LLMs work — not star lists, a reading order.',                                     category: 'ai-dev', tags: ['GitHub', 'AI', 'Learning'] },
-    { file: 'packs/pack-cloud-devops.json',         icon: '☁️', name: 'Cloud & DevOps',            desc: 'AWS, GCP, Azure, Terraform, Datadog — the modern infrastructure toolkit.',                                              category: 'build',  tags: ['Cloud', 'DevOps', 'IaC'] },
-    { file: 'packs/pack-indie-hacker.json',         icon: '🛠', name: 'Indie Hacker',              desc: 'Launch faster: Stripe, Supabase, Vercel, ProductHunt, and builder tools.',                                              category: 'build',  tags: ['Startup', 'Build', 'SaaS'] },
-    { file: 'packs/pack-productivity-os.json',      icon: '⚡', name: 'Productivity OS',           desc: 'Notion, Linear, Todoist, Zapier — build your second brain.',                                                             category: 'build',  tags: ['Productivity', 'Automation', 'Notes'] },
-    { file: 'packs/pack-ai-career.json',            icon: '💼', name: 'AI-Era Career',             desc: 'Land a role in AI — compensation data, interview prep, hiring signals, and the job boards that actually have AI roles.', category: 'career', tags: ['Jobs', 'AI', 'Interview'] },
-    { file: 'packs/pack-money-os.json',             icon: '💰', name: 'Money OS',                  desc: 'The financial operating system for tech professionals — invest, track, and understand money like an engineer.',          category: 'career', tags: ['Finance', 'Investing', 'Budget'] },
-    { file: 'packs/pack-learning-growth.json',      icon: '📚', name: 'Learning & Growth',         desc: 'Andrej Karpathy, Harvard CS50, MIT OCW, Paul Graham — highest-signal sources, not generic courses.',                   category: 'learn',  tags: ['Learning', 'AI', 'Deep Dives'] },
-    { file: 'packs/pack-signal-intelligence.json',  icon: '📡', name: 'Signal Intelligence',       desc: "The sources that tell you what's actually happening in AI and tech — before it becomes consensus. No noise.",           category: 'learn',  tags: ['News', 'Tech', 'Signal'] },
-    { file: 'packs/pack-marketing-stack.json',      icon: '📣', name: 'Marketing Stack',           desc: 'SEMrush, Ahrefs, HubSpot, Canva — every growth and marketing tool.',                                                    category: 'learn',  tags: ['Marketing', 'SEO', 'Growth'] },
-    { file: 'packs/pack-design-engineering.json',   icon: '🎨', name: 'Design Engineering',        desc: 'For the designer who codes and the engineer who cares about craft — tools for building things that look as good as they work.', category: '', tags: ['Design', 'UI', 'Engineering'] },
-    { file: 'packs/pack-job-search.json',           icon: '💼', name: 'Job Search & Career',       desc: 'LinkedIn, Wellfound, Levels.fyi, LeetCode, Glassdoor — land your next role faster.',                                   category: '', tags: ['Jobs', 'Career', 'Interview Prep'] },
-    { file: 'packs/pack-stay-informed.json',        icon: '📰', name: 'Stay Informed',             desc: 'Hacker News, Stratechery, MIT Tech Review — the best signal-to-noise sources.',                                         category: '', tags: ['News', 'Tech', 'Signal'] },
-    { file: 'packs/pack-github-essential-repos.json', icon: '⭐', name: 'Essential GitHub Repos',  desc: 'system-design-primer, nanoGPT, developer-roadmap — the repos every engineer should have saved.',                       category: '', tags: ['GitHub', 'Dev', 'Learning'] },
-    { file: 'packs/pack-sap-global.json',           icon: '🌐', name: 'Global SAP',                desc: 'Universal SAP shortcuts, support fast-paths, and change request template.',                                             category: 'sap',    tags: ['SAP', 'Starter', 'Universal'] },
-    { file: 'packs/pack-sap-hcm.json',              icon: '👥', name: 'SuccessFactors HCM',        desc: 'SF admin shortcuts, EC↔S/4HANA checklist, and module scope template.',                                                 category: 'sap',    tags: ['SAP', 'HCM', 'HR'] },
-    { file: 'packs/pack-sap-s4hana.json',           icon: '🏭', name: 'S/4HANA Cloud ERP',         desc: 'Fiori Library, Clean Core checklist, API Hub, and FUE license ratios.',                                                category: 'sap',    tags: ['SAP', 'ERP', 'Finance'] },
-    { file: 'packs/pack-sap-btp.json',              icon: '☁️', name: 'SAP BTP',                   desc: 'BTP Cockpit, Integration Suite, CAP/RAP docs, and SAP Build tools.',                                                  category: 'sap',    tags: ['SAP', 'BTP', 'DevOps'] },
-    { file: 'packs/pack-sap-golive.json',           icon: '🚀', name: 'Go-Live Command Center',    desc: 'Go/No-Go checklist, cutover run-book, and hypercare escalation guides.',                                               category: 'sap',    tags: ['SAP', 'Go-Live', 'Project'] },
-    { file: 'packs/pack-sap-support.json',          icon: '🔧', name: 'Support & AMS',             desc: 'SAP for Me, SNOW integration, incident playbooks, and escalation paths.',                                             category: 'sap',    tags: ['SAP', 'Support', 'AMS'] },
-    { file: 'packs/pack-sap-ai.json',               icon: '🤖', name: 'SAP AI & Joule',            desc: 'Joule documentation, AI Foundation, BTP AI services, and adoption resources.',                                        category: 'sap',    tags: ['SAP', 'AI', 'Joule'] },
-    { file: 'packs/pack-sap-executive.json',        icon: '📊', name: 'Executive Dashboard',       desc: 'KPI dashboards, SAP trust center, adoption metrics, and business case templates.',                                    category: 'sap',    tags: ['SAP', 'Executive', 'KPIs'] },
-    { file: 'packs/pack-personal-finance.json',     icon: '💳', name: 'Personal Finance',          desc: 'Budgeting, investing, tax tools, and financial planning resources.',                                                   category: 'career', tags: ['Finance', 'Budget', 'Tax'] },
-    { file: 'packs/pack-designer-toolkit.json',     icon: '✏️', name: 'Designer Toolkit',          desc: 'Figma, Framer, Coolors, Unsplash, Font tools — everything a designer reaches for daily.',                             category: '', tags: ['Design', 'UI', 'Tools'] },
+    { file: 'packs/pack-ai-power-user.json', icon: '🤖', name: 'AI Power User', desc: 'ChatGPT, Claude, Gemini, Perplexity and every AI tool you need daily.', category: 'ai-dev', updated: '2027-01-02', tags: ['AI', 'Tools', 'LLMs'] },
+    { file: 'packs/pack-developer-essentials.json', icon: '💻', name: 'Developer Essentials', desc: 'GitHub, VS Code, MDN, Stack Overflow, and every dev resource.', category: 'ai-dev', updated: '2026-05-04', tags: ['Dev', 'Tools', 'Reference'] },
+    { file: 'packs/pack-ai-builder.json', icon: '🛠', name: 'AI Builder Stack', desc: 'Ship AI-powered products — not just use AI tools. The stack for builders going from idea to production.', category: 'ai-dev', updated: '2027-01-02', tags: ['AI', 'Build', 'Startup'] },
+    { file: 'packs/pack-ai-first-devops.json', icon: '☁️', name: 'AI-First DevOps', desc: "Infrastructure for teams shipping AI products — observability, edge, secrets, and CI/CD that doesn't get in the way.", category: 'ai-dev', updated: '2027-01-02', tags: ['DevOps', 'AI', 'IaC'] },
+    { file: 'packs/pack-claude-skills.json', icon: '🟣', name: 'Claude Mastery', desc: 'Go beyond the chat box — Claude Code, MCP servers, prompt patterns, and the Anthropic ecosystem for builders.', category: 'ai-dev', updated: '2026-05-05', tags: ['Claude', 'AI', 'Prompts'] },
+    { file: 'packs/pack-ai-github-repos.json', icon: '⭐', name: 'AI GitHub Repos', desc: 'The repos that actually teach you how LLMs work — not star lists, a reading order.', category: 'ai-dev', updated: '2026-05-05', tags: ['GitHub', 'AI', 'Learning'] },
+    { file: 'packs/pack-cloud-devops.json', icon: '☁️', name: 'Cloud & DevOps', desc: 'AWS, GCP, Azure, Terraform, Datadog — the modern infrastructure toolkit.', category: 'build', updated: '2026-05-04', tags: ['Cloud', 'DevOps', 'IaC'] },
+    { file: 'packs/pack-indie-hacker.json', icon: '🛠', name: 'Indie Hacker', desc: 'Startup and independent-builder resources. Lemon Squeezy is winding down.', category: 'build', updated: '2026-05-04', tags: ['Startup', 'Build', 'SaaS'] },
+    { file: 'packs/pack-productivity-os.json', icon: '⚡', name: 'Productivity OS', desc: 'A practical set of task, notes, planning, and workflow tools.', category: 'build', updated: '2027-01-02', tags: ['Productivity', 'Automation', 'Notes'] },
+    { file: 'packs/pack-ai-career.json', icon: '💼', name: 'AI-Era Career', desc: 'AI and software career links, interview practice, and job-search planning templates.', category: 'career', updated: '2027-01-02', tags: ['Jobs', 'AI', 'Interview'] },
+    { file: 'packs/pack-money-os.json', icon: '💰', name: 'Money OS', desc: 'General financial education and planning. Verify current rules and seek qualified advice.', category: 'career', updated: '2027-01-02', tags: ['Finance', 'Investing', 'Budget'] },
+    { file: 'packs/pack-learning-growth.json', icon: '📚', name: 'Learning & Growth', desc: 'Courses, research, writing, and other learning resources across technology and business.', category: 'learn', updated: '2027-01-02', tags: ['Learning', 'AI', 'Deep Dives'] },
+    { file: 'packs/pack-signal-intelligence.json', icon: '📡', name: 'Signal Intelligence', desc: "A selection of sources for following research and developments in AI and technology.", category: 'learn', updated: '2027-01-02', tags: ['News', 'Tech', 'Signal'] },
+    { file: 'packs/pack-marketing-stack.json', icon: '📣', name: 'Marketing Stack', desc: 'A set of marketing, analytics, content, and SEO tools.', category: 'learn', updated: '2026-05-04', tags: ['Marketing', 'SEO', 'Growth'] },
+    { file: 'packs/pack-design-engineering.json', icon: '🎨', name: 'Design Engineering', desc: 'Tools and references for designing and building polished interfaces.', category: '', updated: '2026-05-05', tags: ['Design', 'UI', 'Engineering'] },
+    { file: 'packs/pack-job-search.json', icon: '💼', name: 'Job Search & Career', desc: 'Job boards, interview practice, and resources for organizing a job search.', category: '', updated: '2027-01-02', tags: ['Jobs', 'Career', 'Interview Prep'] },
+    { file: 'packs/pack-stay-informed.json', icon: '📰', name: 'Stay Informed', desc: 'News, research, and commentary sources across technology and business.', category: '', updated: '2027-01-02', tags: ['News', 'Tech', 'Signal'] },
+    { file: 'packs/pack-github-essential-repos.json', icon: '⭐', name: 'Essential GitHub Repos', desc: 'A small directory of open-source repositories for software and AI learning.', category: '', updated: '2026-05-04', tags: ['GitHub', 'Dev', 'Learning'] },
+    { file: 'packs/pack-sap-global.json', icon: '🌐', name: 'Global SAP', desc: 'Public SAP portals, learning and support links, and reusable project templates.', category: 'sap', updated: '2027-01-02', tags: ['SAP', 'Starter', 'Universal'] },
+    { file: 'packs/pack-sap-hcm.json', icon: '👥', name: 'SuccessFactors HCM', desc: 'Public SuccessFactors documentation and links, plus editable integration and project-scope templates.', category: 'sap', updated: '2027-01-02', tags: ['SAP', 'HCM', 'HR'] },
+    { file: 'packs/pack-sap-s4hana.json', icon: '🏭', name: 'S/4HANA Cloud ERP', desc: 'SAP product documentation, APIs, and editable project reference notes.', category: 'sap', updated: '2026-05-05', tags: ['SAP', 'ERP', 'Finance'] },
+    { file: 'packs/pack-sap-btp.json', icon: '☁️', name: 'SAP BTP', desc: 'SAP BTP, SAP Build, Integration Suite, CAP documentation, and project planning notes.', category: 'sap', updated: '2027-01-02', tags: ['SAP', 'BTP', 'DevOps'] },
+    { file: 'packs/pack-sap-golive.json', icon: '🚀', name: 'Go-Live Command Center', desc: 'Public SAP project references and editable cutover and readiness templates.', category: 'sap', updated: '2026-05-05', tags: ['SAP', 'Go-Live', 'Project'] },
+    { file: 'packs/pack-sap-support.json', icon: '🔧', name: 'Support & AMS', desc: 'SAP support portals, public references, and editable incident-response templates.', category: 'sap', updated: '2026-05-05', tags: ['SAP', 'Support', 'AMS'] },
+    { file: 'packs/pack-sap-executive.json', icon: '📊', name: 'Executive Dashboard', desc: 'Public SAP investor and trust resources, with editable executive-planning templates.', category: 'sap', updated: '2026-05-05', tags: ['SAP', 'Executive', 'KPIs'] },
+    { file: 'packs/pack-personal-finance.json', icon: '💳', name: 'Personal Finance', desc: 'Financial literacy, budgeting, and planning resources; verify current rules.', category: 'career', updated: '2027-01-02', tags: ['Finance', 'Budget', 'Tax'] },
+    { file: 'packs/pack-designer-toolkit.json', icon: '✏️', name: 'Designer Toolkit', desc: 'Design, prototyping, color, typography, and visual-asset resources.', category: '', updated: '2027-01-02', tags: ['Design', 'UI', 'Tools'] },
+    { file: 'packs/pack-manufacturing-ai-readiness.json', icon: '🏭', name: 'Manufacturing AI Planning Prompts', desc: 'Independent manufacturing planning prompts with links to public SAP sources; not SAP documentation, guidance, or an assessment.', category: 'sap', updated: '2027-01-02', tags: ['Manufacturing', 'AI', 'Planning'] },
+    { file: 'packs/pack-nist-ai-rmf-manufacturing.json', icon: '🛡️', name: 'NIST AI RMF – Manufacturing', desc: 'Independent manufacturing discussion aid based on NIST AI RMF 1.0; not NIST-authored guidance or an assessment.', category: 'learn', updated: '2027-01-02', tags: ['NIST', 'AI Risk', 'Manufacturing'] },
   ];
 
   const SECTIONS = [
@@ -805,7 +813,7 @@
 
   function matchesCat(pack) {
     if (activeCat === 'all') return true;
-    if (activeCat === 'general') return pack.category === '';
+    if (activeCat === 'general') return !pack.category;
     return pack.category === activeCat;
   }
 
@@ -840,6 +848,7 @@
                 <div class="pack-info">
                   <div class="pack-name">${p.name}</div>
                   <div class="pack-desc">${p.desc}</div>
+                  ${p.updated ? `<div class="pack-updated"><span class="pack-updated-icon" aria-hidden="true">↻</span><span>Updated · ${new Date(`${p.updated}T00:00:00Z`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</span></div>` : ''}
                 </div>
               </div>
               <div class="pack-footer">
@@ -891,9 +900,17 @@
             }
           }
 
+          if (notes.length) {
+            html += '<hr class="pack-preview-divider">';
+            notes.slice(0, 4).forEach(n => {
+              html += `<div class="pack-preview-item"><span class="note-preview-icon">📝</span><span>${escH(n.title || 'Untitled note')}</span></div>`;
+            });
+            if (notes.length > 4) html += `<div class="pack-preview-more">+ ${notes.length - 4} more notes</div>`;
+          }
+
           html += `
             <div class="pack-preview-footer">
-              <span class="preview-count">${total} item${total !== 1 ? 's' : ''}</span>
+              <span class="preview-count">${total} items${data.lastUpdated ? ` · ↻ Updated ${escH(new Date(`${data.lastUpdated}T00:00:00Z`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }))}` : ''}</span>
               <button class="copy-url-btn" data-url="${url}">Copy URL to install</button>
             </div>`;
 
@@ -912,7 +929,11 @@
             });
           });
         } catch (err) {
-          previewEl.innerHTML = `<div class="pack-preview-loading">Failed to load: ${err.message}</div>`;
+          previewEl.textContent = '';
+          const error = document.createElement('div');
+          error.className = 'pack-preview-loading';
+          error.textContent = `Failed to load: ${err.message}`;
+          previewEl.appendChild(error);
           previewEl.classList.add('open');
           btn.textContent = 'Preview';
           btn.classList.remove('open');

@@ -1,25 +1,25 @@
 {
   "id": "pack-manufacturing-ai-readiness",
-  "name": "Manufacturing AI Readiness",
-  "description": "Readiness checklists, Joule tools, data quality gates, and agent prerequisites for industrial manufacturing SAP AI initiatives",
+  "name": "Manufacturing AI Planning Prompts",
+  "description": "Independent manufacturing planning prompts with links to public SAP sources; not SAP documentation, guidance, or an assessment.",
   "icon": "🏭",
   "color": "#0F766E",
-  "version": "1.0",
-  "lastUpdated": "2027-01-01",
+  "version": "1.2",
+  "lastUpdated": "2027-01-02",
   "globalShortcuts": [
     {
       "id": "mfg-readiness-check",
       "name": "SAP Readiness Check (AI Tile)",
       "url": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-business-ai-capabilities-tile-in-sap-readiness-check/ba-p/14375974",
       "icon": "✅",
-      "notes": "Business AI Capabilities tile showing readiness status for target S/4HANA release"
+      "notes": "SAP Community article about the Business AI Capabilities tile in SAP Readiness Check. Review the target product/release documentation; do not infer agent readiness from this page alone."
     },
     {
       "id": "mfg-joule-readiness-tool",
       "name": "Joule Readiness Inspection Tool",
       "url": "https://github.com/SAP/readiness-tool-for-joule",
       "icon": "🔧",
-      "notes": "Open-source Fiori plugin for technical readiness of Joule scenarios in S/4HANA Cloud Private Edition"
+      "notes": "Public SAP repository for a Joule readiness inspection tool. Its README describes SAP S/4HANA 2025 Private Cloud Edition FPS00+ and sandbox/development evaluation. It is an independent open-source project, not an official SAP product or SAP-certified solution; not proof of end-to-end authorization. Review security requirements and assess each target environment before use. Production use is outside its stated intended scope."
     },
     {
       "id": "mfg-sap-for-me",
@@ -31,66 +31,63 @@
     {
       "id": "mfg-production-agents",
       "name": "Manufacturing Assistant Agents",
+      "notes": "Public SAP overview of Manufacturing Assistant and named agents. Consult SAP for current scope, availability, and applicable product prerequisites.",
       "url": "https://www.sap.com/use-cases/joule-assistant/manufacturing-ai",
-      "icon": "🤖",
-      "notes": "Production Master Data, Planning & Operations, and related manufacturing agents"
+      "icon": "🤖"
     },
     {
       "id": "mfg-clean-core",
-      "name": "Clean Core Guidance",
-      "url": "https://api.sap.com",
+      "name": "SAP Business Technology Platform",
+      "url": "https://www.sap.com/products/business-technology-platform.html",
       "icon": "🧹",
-      "notes": "Released APIs and extensibility for clean core (prerequisite for AI value)"
+      "notes": "SAP's BTP overview includes integration, extensibility, and clean-core-aligned development information. Verify applicability with the product documentation for the target landscape."
     },
     {
       "id": "mfg-data-quality",
-      "name": "Data Management Report Insights",
-      "url": "https://sapinsider.org",
+      "name": "SAP Data Management",
+      "url": "https://www.sap.com/products/data-cloud/data-management.html",
       "icon": "📈",
-      "notes": "Reference for common data quality issues in S/4HANA migrations"
+      "notes": "SAP data management overview. Assess data quality requirements with system and process owners; this page does not support migration statistics."
     },
     {
       "id": "mfg-baip-governance",
       "name": "BAIP / AI Agent Hub",
-      "url": "https://help.sap.com",
+      "url": "https://www.sap.com/products/artificial-intelligence.html",
       "icon": "🛡️",
-      "notes": "Governance, audit, and agent identity controls on Business AI Platform"
+      "notes": "Official SAP Business AI, Joule Assistants, Joule Agents, and Joule Studio overview. This general product page does not confirm customer-specific entitlements or readiness."
     },
     {
       "id": "mfg-hannover-agents",
       "name": "Hannover Messe Production Agents",
       "url": "https://news.sap.com/2026/04/sap-at-hannover-messe-2026-agentic-ai-resilient-manufacturing/",
       "icon": "🏭",
-      "notes": "Production Master Data Agent and Planning & Operations Agent details"
+      "notes": "SAP News describes showcased manufacturing and supply-chain AI innovations at Hannover Messe 2026. Confirm current availability and names in current SAP product documentation."
     }
   ],
   "notes": [
     {
       "id": "note-mfg-readiness-checklist",
-      "title": "Manufacturing AI Readiness Checklist",
-      "content": "# Manufacturing AI Readiness Checklist\n\n## System & Technical Readiness\n☐ Target S/4HANA Cloud Private Edition release meets minimum for desired AI capabilities (check Readiness Check AI tile)\n☐ Required OData services and Fiori apps active\n☐ User authorizations in place for Joule scenarios\n☐ Run Joule Readiness Inspection Tool in sandbox/dev\n\n## Data Quality Gates (Critical for AI)\n☐ Material master, BOM, and routing data consistent across plants\n☐ No major unit-of-measure or duplicate vendor/material issues\n☐ Clean core: custom code assessed and reduced where it blocks standard AI\n☐ Plant/shop-floor data quality sufficient for Production Master Data Agent\n\n## Agent Prerequisites\n☐ Production Master Data Agent prerequisites reviewed\n☐ Production Planning & Operations Agent activation path clear\n☐ Human-approval limits defined for agent actions\n☐ 90-day post-activation review process planned\n\n## Governance & Consumption\n☐ AI Units baseline measurement planned\n☐ BAIP / AI Agent Hub risk classification approach defined\n☐ Security review for agent identity and IAM complete\n\n**Next step**: Import this pack, complete the checklist, and export notes for project handoff.",
+      "title": "Manufacturing AI — Planning Prompts",
+      "content": "# Independent planning prompts — not SAP guidance\n\nThis TabMind pack is not affiliated with, endorsed by, or certified by SAP. It links to public SAP sources and provides independent discussion prompts; it is not SAP documentation, implementation guidance, a readiness assessment, or a statement of SAP prerequisites. Product scope and requirements vary: verify current, release-specific information with SAP.\n\nUse these questions for discussion with the relevant product, security, and process owners.\n\n## Scope and source review\n- Which SAP product, edition, release, and manufacturing use case are in scope?\n- Which current SAP documentation explicitly applies to that exact scope?\n- Are named capabilities available for the customer's region, contract, and release? Record the source and date.\n\n## Process and data\n- Which manufacturing processes, plants, master data, and integrations are relevant?\n- Who can assess source-data quality and validate it against local process needs?\n- Which released interfaces and supported extensibility options apply? Verify against the target product documentation; this pack does not prescribe them.\n\n## Risk and operations\n- Who owns each decision and data access scope?\n- Where must a person review or approve an action? What are the fallback and escalation paths?\n- Which security, privacy, safety, and change-management reviews are required by the organization?\n- What evidence and monitoring would help the organization evaluate the system after deployment?\n\n## Joule readiness tool caveat\nThe linked community tool README describes its intended use as technical evaluation in sandbox/development SAP S/4HANA Private Cloud Edition environments; production use is outside its stated scope. The tool says it is not an official SAP product or SAP-certified solution and that its technical findings do not prove end-to-end business authorization. Review its published security requirements and validate findings in the target environment.\n\n**Source boundary:** Verify current requirements directly with SAP. Do not enter confidential, personal, customer, tenant, system, or operational data into external AI services unless explicitly authorized.",
       "noteType": "note",
       "icon": "0",
       "timestamp": 1735722000000
     },
     {
       "id": "note-mfg-data-quality-gates",
-      "title": "Data Quality Gates for Manufacturing AI",
-      "content": "# Data Quality Gates Before Manufacturing AI\n\nCommon failure modes from migrations (SAPinsider / surveys):\n- 27% lack business resources for cleansing\n- 22% data quality causes delays or go-live risk\n- ~2/3 of completed migrations find severe quality issues post-go-live\n- AI amplifies bad data rather than fixing it\n\n## Must-check before agents\n1. Material master consistency (plants, UoM, classifications)\n2. BOM and routing completeness for Production Master Data Agent\n3. Vendor and source list quality for procurement-related agents\n4. No critical custom code blocking released APIs\n5. Authorizations allow business users to reach Joule scenarios\n\nUse SAP Readiness Check AI tile + Joule readiness tool first. Then validate plant data with process owners.",
+      "title": "Data Quality — Discussion Prompts",
+      "content": "# Data Quality — Discussion Prompts\n\nThere is no one-size-fits-all data gate for manufacturing AI. Ask the responsible process and system owners:\n\n- Which data objects and source systems matter for this use case?\n- What completeness, consistency, timeliness, lineage, and access concerns should be evaluated?\n- How will results be validated against known business cases and safety/quality controls?\n- Which local owners approve remediation and ongoing monitoring?\n\nRecord evidence and the authoritative, release-specific requirements separately. This note contains no migration statistics and does not state official SAP prerequisites.",
       "noteType": "note",
       "icon": "0",
       "timestamp": 1735722001000
     },
     {
       "id": "note-mfg-ai-prompt-readiness",
-      "title": "Prompt: Manufacturing AI Readiness Summary",
-      "content": "\"Summarize AI readiness for this manufacturing site based on the following inputs: [paste checklist results, data quality notes, and Readiness Check status]. Flag blocking items for Production Master Data Agent and Production Planning Agent, estimate effort to clear them, and list the top 3 next actions with owners.\"",
+      "title": "Prompt: Manufacturing AI Planning Discussion",
+      "content": "Help me organize a manufacturing AI planning discussion using only the non-confidential information I am authorized to share. Separate confirmed facts and cited product documentation from assumptions. Summarize the use case, release-specific questions for SAP, data/process-owner questions, human oversight and security topics, open evidence gaps, and proposed next steps with owners. Do not invent prerequisites, availability, compliance conclusions, or effort estimates. Do not request or include customer, tenant, system, personal, or confidential operational data.",
       "noteType": "ai-prompt",
       "icon": "ai",
-      "timestamp": 1735722002000,
-      "aiConfig": {
-        "defaultModel": "gpt-4-turbo"
-      }
+      "timestamp": 1735722002000
     }
   ]
 }
